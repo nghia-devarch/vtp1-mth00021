@@ -819,7 +819,225 @@
       background: var(--secondary);
     }
 
+    /* Mode Switcher Bar (Thực hành 30/12 vs Đầy đủ Cuối kỳ) */
+    .mode-switcher {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      background: var(--surface-container);
+      border: 1.5px solid var(--outline);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+    .mode-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 0.2rem;
+      padding: 0.75rem 1rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--control-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      cursor: pointer;
+      text-align: left;
+      transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out);
+    }
+    .mode-btn:hover { border-color: var(--outline); }
+    .mode-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+    .mode-btn-title { font-weight: 700; font-size: 0.95rem; line-height: 1.3; }
+    .mode-btn-sub { font-size: 0.8rem; opacity: 0.85; line-height: 1.35; }
+
+    /* Mode visibility filter */
+    body.mode-practical .final-only { display: none !important; }
+
+    /* Visual Mind Map (Responsive HTML/CSS Tree) */
+    .mindmap-card {
+      background: var(--surface-container-low);
+      border: 1.5px solid var(--secondary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: var(--space-sm);
+    }
+    .mm-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-xs);
+    }
+    .mm-root-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+    .mm-root {
+      background: var(--primary);
+      color: var(--on-primary);
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-family: var(--font-headline);
+      font-weight: 700;
+      font-size: 1.02rem;
+      text-align: center;
+      box-shadow: 0 3px 10px rgba(23, 24, 26, 0.14);
+      position: relative;
+      z-index: 2;
+      max-width: 100%;
+    }
+    .mm-root-sub {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      margin-top: 0.3rem;
+      text-align: center;
+    }
+    .mm-stem {
+      width: 2px;
+      height: 16px;
+      background: var(--secondary);
+      margin: 0 auto;
+    }
+    .mm-branches {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr));
+      gap: var(--space-md);
+      position: relative;
+      padding-top: 12px;
+      border-top: 2px solid var(--secondary);
+    }
+    .mm-branch {
+      background: var(--background);
+      border: var(--card-border);
+      border-top: 4px solid var(--data-1);
+      border-radius: var(--rounded-lg);
+      padding: 0.85rem 1rem;
+      position: relative;
+      min-width: 0;
+    }
+    .mm-branch::before {
+      content: "";
+      position: absolute;
+      top: -16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 2px;
+      height: 12px;
+      background: var(--secondary);
+    }
+    .mm-branch.mm-b1 { border-top-color: var(--data-1); background: #f4f8fa; }
+    .mm-branch.mm-b2 { border-top-color: var(--data-3); background: #f3faf6; }
+    .mm-branch.mm-b3 { border-top-color: var(--data-2); background: #fdf9ef; }
+    .mm-branch.mm-b4 { border-top-color: var(--data-4); background: #fcf5f4; }
+    .mm-branch-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+      color: var(--on-surface);
+      margin-bottom: 0.45rem;
+      line-height: 1.35;
+    }
+    .mm-leaves {
+      margin: 0;
+      padding-left: 1.05rem;
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      display: grid;
+      gap: 0.3rem;
+    }
+    .mm-leaves li { line-height: 1.48; }
+
+    /* Plain-Language Explanation Box (Zero-base friendly) */
+    .plain-box {
+      background: #fffcf3;
+      border: 1px solid #e6d39a;
+      border-left: 4px solid var(--data-2);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      display: grid;
+      gap: 0.5rem;
+    }
+    .plain-title {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--tertiary);
+    }
+    .plain-box p { margin: 0; font-size: 0.94rem; line-height: 1.62; }
+
+    /* Collapsible Interactive Lab Wrapper */
+    details.lab-toggle {
+      background: var(--surface-container);
+      border: 1.5px dashed var(--control-border);
+      border-radius: var(--rounded-lg);
+      padding: 0.55rem var(--space-md);
+    }
+    details.lab-toggle > summary {
+      cursor: pointer;
+      font-weight: 700;
+      color: var(--secondary);
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      min-height: 42px;
+      font-size: 0.92rem;
+    }
+    details.lab-toggle > summary::-webkit-details-marker { display: none; }
+    details.lab-toggle > summary svg {
+      transition: transform var(--dur-short) var(--ease-out);
+      flex-shrink: 0;
+    }
+    details.lab-toggle[open] > summary {
+      margin-bottom: var(--space-md);
+      border-bottom: var(--card-border);
+      padding-bottom: 0.5rem;
+    }
+    details.lab-toggle[open] > summary svg { transform: rotate(180deg); }
+    .lab-guide {
+      background: var(--tint-data-1);
+      border-left: 3px solid var(--secondary);
+      border-radius: var(--rounded);
+      padding: 0.65rem 0.9rem;
+      font-size: 0.87rem;
+      margin-bottom: var(--space-md);
+      line-height: 1.55;
+      color: var(--on-surface);
+    }
+    .why-note {
+      display: block;
+      margin-top: 0.35rem;
+      font-size: 0.84rem;
+      color: var(--on-surface-variant);
+      background: var(--surface-container);
+      padding: 0.35rem 0.6rem;
+      border-left: 2.5px solid var(--secondary);
+      border-radius: var(--rounded);
+      line-height: 1.48;
+    }
+    .stack-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-md);
+    }
+
     @media (max-width: 760px) {
+      .mode-switcher { grid-template-columns: minmax(0, 1fr); }
+      .mm-branches { border-top: none; padding-top: 0; }
+      .mm-branch::before { display: none; }
+      .mm-stem { height: 10px; }
+      .mindmap-card { padding: var(--space-md) 0.85rem; }
+      .plain-box { padding: var(--space-md) 0.85rem; }
       .table-scroll-hint { display: block; }
       .time-bar {
         height: auto;
@@ -918,14 +1136,26 @@
       </div>
     </div>
 
+    <!-- CHẾ ĐỘ HIỂN THỊ (THỰC HÀNH 30/12 VS ĐẦY ĐỦ CUỐI KỲ) -->
+    <div class="mode-switcher" role="group" aria-label="Chọn chế độ ôn tập">
+      <button type="button" class="mode-btn is-active" id="btn-mode-practical" onclick="setViewMode('practical')">
+        <span class="mode-btn-title">🎯 Chế độ 1: Chỉ 4 mảng Thi Thực hành 30/12 (Gọn, đỡ ngợp)</span>
+        <span class="mode-btn-sub">Chỉ hiện: Cẩm nang Đạo hàm–Nguyên hàm · Chuỗi số · Taylor · Tích phân suy rộng · Chuỗi lũy thừa · Lộ trình 1 Ngày.</span>
+      </button>
+      <button type="button" class="mode-btn" id="btn-mode-full" onclick="setViewMode('full')">
+        <span class="mode-btn-title">📘 Chế độ 2: Đầy đủ cả 6 mảng Thi Cuối kỳ MTH00021 (14 ngày)</span>
+        <span class="mode-btn-sub">Mở thêm: Câu 1 (Đạo hàm tối ưu &amp; Related Rates), Câu 3 (Tổng Riemann Mn), Ma trận 60 phút &amp; Lộ trình 14 Ngày.</span>
+      </button>
+    </div>
+
     <nav class="roadmap-nav" id="top-nav" aria-label="Điều hướng nhanh toàn bộ lộ trình">
-      <a class="nav-chip" href="#sec-exam-intel"><span class="index-num">A</span> Giải mã Kỳ thi</a>
-      <a class="nav-chip is-urgent" href="#sec-study-plan"><span class="index-num">B</span> Lộ trình 1N (6đ) &amp; 14N (8–9đ)</a>
-      <a class="nav-chip" id="nav-ch0" href="#sec-zero"><span class="index-num">00</span> Nền tảng &amp; Công thức</a>
-      <a class="nav-chip is-urgent" id="nav-chS" href="#sec-series"><span class="index-num">TH</span> Chuỗi số (Thi 30/12)</a>
-      <a class="nav-chip" id="nav-ch1" href="#sec-q1"><span class="index-num">01</span> Câu 1: Đạo hàm (2đ)</a>
+      <a class="nav-chip" href="#sec-exam-intel"><span class="index-num">A</span> Thông tin Kỳ thi</a>
+      <a class="nav-chip is-urgent" href="#sec-study-plan"><span class="index-num">B</span> Lộ trình &amp; Mẹo mất gốc</a>
+      <a class="nav-chip" id="nav-ch0" href="#sec-zero"><span class="index-num">00</span> Cẩm nang Công thức</a>
+      <a class="nav-chip is-urgent" id="nav-chS" href="#sec-series"><span class="index-num">TH</span> Chuỗi số (30/12)</a>
+      <a class="nav-chip final-only" id="nav-ch1" href="#sec-q1"><span class="index-num">01</span> Câu 1: Đạo hàm (2đ)</a>
       <a class="nav-chip" id="nav-ch2" href="#sec-q2"><span class="index-num">02</span> Câu 2: Taylor (2đ)</a>
-      <a class="nav-chip" id="nav-ch3" href="#sec-q3"><span class="index-num">03</span> Câu 3: Riemann (2đ)</a>
+      <a class="nav-chip final-only" id="nav-ch3" href="#sec-q3"><span class="index-num">03</span> Câu 3: Riemann (2đ)</a>
       <a class="nav-chip" id="nav-ch4" href="#sec-q4"><span class="index-num">04</span> Câu 4: Suy rộng (2đ)</a>
       <a class="nav-chip" id="nav-ch5" href="#sec-q5"><span class="index-num">05</span> Câu 5: Chuỗi lũy thừa (2đ)</a>
       <a class="nav-chip" href="#sec-hero"><span class="index-num">06</span> 8 Quy tắc Hero</a>
@@ -993,7 +1223,7 @@
     </div>
 
     <!-- MA TRẬN SO SÁNH 2 BỘ ĐỀ THI CHÍNH THỨC -->
-    <div class="figure-card">
+    <div class="figure-card final-only">
       <div class="figure-label">Đối chiếu Ma trận Đề thi Cuối kỳ (HK1 2025–2026 · Ngày 21/01/2026)</div>
       <h3 class="sub-title">Cấu trúc cố định 5 câu giữa Đề chính MTH00021 (CNTT · 60p) và Bộ đề bổ trợ #2 (cô giải trên bảng)</h3>
       <p class="prose" style="font-size: 0.92rem;">
@@ -1168,7 +1398,7 @@
       <button type="button" class="tab-btn is-active" id="tab-btn-day1" role="tab" aria-selected="true" onclick="switchPlanTab('day1')">
         <span>🔥 Giai đoạn 1: 1 Ngày Cấp tốc lên 6đ+ (8–10h · Thi Thực hành 30/12)</span>
       </button>
-      <button type="button" class="tab-btn" id="tab-btn-day14" role="tab" aria-selected="false" onclick="switchPlanTab('day14')">
+      <button type="button" class="tab-btn final-only" id="tab-btn-day14" role="tab" aria-selected="false" onclick="switchPlanTab('day14')">
         <span>🎯 Giai đoạn 2: 14 Ngày tiếp theo lên 8–9đ (2–3h/ngày · Thi Lý thuyết MTH00021)</span>
       </button>
     </div>
@@ -1609,14 +1839,59 @@
       </button>
     </div>
 
-    <h2 class="section-title">Chuyên đề Chuỗi số: Cây quyết định 7 bước &amp; 7 bài tập mẫu kinh điển</h2>
-    <p class="prose">
-      Đây là phần <strong>chắc chắn ra trong bài kiểm tra Thực hành giấy sáng 30/12</strong> và cũng là công cụ sống còn để xét 2 đầu mút của Câu 5 (Chuỗi lũy thừa) trong bài thi cuối kỳ. Thay vì học thuộc lòng rời rạc, hãy đi đúng theo <strong>Cây quyết định 7 bước</strong> chuẩn giảng viên Bộ môn Giải tích ĐHKHTN:
-    </p>
+    <h2 class="section-title">Chuyên đề Chuỗi số: Hiểu từ con số 0 qua Mind Map &amp; 7 bài mẫu kinh điển</h2>
+
+    <!-- TẦNG 1: MIND MAP CHUỖI SỐ -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy chuyên đề Chuỗi số">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Nhìn 1 lần thấy hết bức tranh)</span>
+        <span class="tag-warm">Trọng tâm Thi Thực hành 30/12</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">CHUỖI SỐ $\sum a_k$ (Cộng vô hạn con số)</div>
+        <div class="mm-root-sub">Mục tiêu duy nhất: Trả lời phép cộng này <strong>HỘI TỤ</strong> (ra 1 số) hay <strong>PHÂN KỲ</strong> (vỡ ra $\infty$ / dao động)?</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">⚡ Nhánh 1 · Kiểm tra nhanh (Bước 1–2)</div>
+          <ul class="mm-leaves">
+            <li><strong>Điều kiện cần:</strong> Tính $\lim_{k\to\infty} a_k$. Nếu $\neq 0 \implies$ <strong>Phân kỳ ngay!</strong></li>
+            <li><strong>Chuỗi Hình học</strong> $\sum a r^k$: $|r|&lt;1 \implies$ HT; $|r|\ge 1 \implies$ PK.</li>
+            <li><strong>Chuỗi kiểu-$p$</strong> $\sum \frac{1}{k^p}$: $p&gt;1 \implies$ HT; $p\le 1 \implies$ PK.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">➕ Nhánh 2 · Chuỗi SỐ DƯƠNG ($a_k &gt; 0$)</div>
+          <ul class="mm-leaves">
+            <li><strong>So sánh BĐT:</strong> Bỏ hằng số thừa để kẹp $0 \le a_k \le b_k$.</li>
+            <li><strong>So sánh Giới hạn:</strong> Dạng phân thức/căn → chọn $b_k=\frac{1}{k^p}$ (lấy bậc cao nhất tử/mẫu), tính $L=\lim\frac{a_k}{b_k}$.</li>
+            <li><strong>Tích phân:</strong> Dễ nguyên hàm (vd $ke^{-k^2}$) → đổi sang $\int f(x)dx$ (đủ 3 ý: dương, liên tục, giảm).</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-title">± Nhánh 3 · Dấu bất kỳ &amp; Đan dấu</div>
+          <ul class="mm-leaves">
+            <li><strong>D'Alembert (Tỉ số):</strong> Thấy $k!$ hoặc $c^k$ → $L=\lim\left|\frac{a_{k+1}}{a_k}\right|$.</li>
+            <li><strong>Cauchy (Căn số):</strong> Thấy mũ $k$ bọc cả biểu thức → $L=\lim\sqrt[k]{|a_k|}$.</li>
+            <li><strong>Leibniz (Đan dấu):</strong> Thấy $(-1)^k b_k$ → $b_k&gt;0$, giảm, $\lim b_k=0 \implies$ HT.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH BẰNG TIẾNG ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường (Đọc 1 phút là hiểu bản chất)</div>
+      <p><strong>• Chuỗi số là gì?</strong> Hiểu đơn giản là bạn cộng <em>mãi mãi không dừng</em> một dãy số cụ thể: $a_1 + a_2 + a_3 + \dots$ (ký hiệu gọn là $\sum a_k$).</p>
+      <p><strong>• "Hội tụ" và "Phân kỳ" nghĩa là gì?</strong> Tưởng tượng bạn có cái ly 1 lít. Nếu rót lần lượt $\frac{1}{2} + \frac{1}{4} + \frac{1}{8} + \dots$ lít nước, rót mãi cũng <em>chỉ chạm đúng 1 lít, không tràn</em> → gọi là <strong>Hội tụ</strong>. Ngược lại, nếu cứ đổ thêm $1 + 1 + 1 + \dots$ thì nước tràn mãi ra vô cực → gọi là <strong>Phân kỳ</strong>.</p>
+      <p><strong>• Đừng nhầm 2 họ chuỗi khác nhau!</strong> <strong>Chuỗi số</strong> (phần này) chỉ toàn con số, đề hỏi <em>hội tụ hay phân kỳ</em>. Còn <strong>Chuỗi lũy thừa</strong> (Câu 5 bên dưới) có thêm chữ <strong>$x$</strong>, đề hỏi <em>chọn $x$ nằm trong đoạn nào</em> để khi thay $x$ vào thì chuỗi số đó hội tụ.</p>
+      <p><strong>• Khi đi thi 30/12 làm thế nào?</strong> Nhìn đề xong không đoán mò! Cứ dò từ <strong>Nhánh 1 → Nhánh 2 → Nhánh 3</strong> trên Mind Map phía trên (cũng là bảng 7 bước ngay dưới đây).</p>
+    </div>
 
     <!-- CÂY QUYẾT ĐỊNH 7 TIÊU CHUẨN -->
     <div class="figure-card">
-      <div class="figure-label">Cây quyết định 7 bước khảo sát sự hội tụ của $\sum a_k$ (Chuẩn Slide Tuần 9)</div>
+      <div class="figure-label">Bảng tra cứu nhanh · Cây quyết định 7 bước khảo sát sự hội tụ của $\sum a_k$ (Chuẩn Slide Tuần 9)</div>
       <div class="table-scroll-hint" style="margin-top: var(--space-xs);">← Vuốt ngang để xem đủ 4 cột tiêu chuẩn →</div>
       <div class="table-wrap" style="margin-top: var(--space-sm);">
         <table class="briefing-table wide-matrix">
@@ -1676,20 +1951,40 @@
       </div>
     </div>
 
-    <!-- PHÒNG THÍ NGHIỆM CHUỖI SỐ TƯƠNG TÁC -->
-    <div class="split-grid">
-      <div class="figure-card lab-container">
-        <div class="figure-label">Phòng thí nghiệm Chuỗi số · 7 bài mẫu kinh điển (Slide Tuần 9 + Cauchy)</div>
-        <h3 class="sub-title" id="series-title">Bài 1: $\sum_{k=1}^{\infty} \frac{k - 1}{2k + 1}$</h3>
+    <!-- TẦNG 3: 7 BÀI TẬP MẪU & LỜI GIẢI CHI TIẾT (ƯU TIÊN HIỂN THỊ TRƯỚC) -->
+    <div class="figure-card lab-container">
+      <div class="figure-label">Tầng 3 · Thực hành 7 bài mẫu kinh điển (Bấm chọn từng bài để xem lời giải chi tiết từng dòng)</div>
+      <h3 class="sub-title" id="series-title">Bài 1: $\sum_{k=1}^{\infty} \frac{k - 1}{2k + 1}$</h3>
 
-        <div class="controls-row">
-          <button type="button" class="btn btn-preset is-active" id="btn-ser-0" onclick="selectSeries(0)">1. ĐK cần ($\frac{k-1}{2k+1}$)</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-1" onclick="selectSeries(1)">2. So sánh GH</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-2" onclick="selectSeries(2)">3. So sánh BĐT</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-3" onclick="selectSeries(3)">4. Tích phân</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-4" onclick="selectSeries(4)">5. Leibniz</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-5" onclick="selectSeries(5)">6. D'Alembert</button>
-          <button type="button" class="btn btn-preset" id="btn-ser-6" onclick="selectSeries(6)">7. Cauchy</button>
+      <div class="controls-row">
+        <button type="button" class="btn btn-preset is-active" id="btn-ser-0" onclick="selectSeries(0)">1. ĐK cần ($\frac{k-1}{2k+1}$)</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-1" onclick="selectSeries(1)">2. So sánh GH</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-2" onclick="selectSeries(2)">3. So sánh BĐT</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-3" onclick="selectSeries(3)">4. Tích phân</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-4" onclick="selectSeries(4)">5. Leibniz</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-5" onclick="selectSeries(5)">6. D'Alembert</button>
+        <button type="button" class="btn btn-preset" id="btn-ser-6" onclick="selectSeries(6)">7. Cauchy</button>
+      </div>
+
+      <p class="prose" id="series-why-text" style="font-size: 0.93rem; background: var(--surface-container); padding: 0.65rem 0.9rem; border-radius: var(--rounded); border-left: 3px solid var(--data-2); max-width: none;"></p>
+
+      <details class="solution-box" open style="margin-bottom: var(--space-md);">
+        <summary>
+          <span>Lời giải chuẩn trình bày cho bài đang chọn (kèm giải thích "Tại sao?")</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="solution-body" id="series-solution-body"></div>
+      </details>
+
+      <!-- TẦNG 4: LAB ĐỒ THỊ THU GỌN -->
+      <details class="lab-toggle">
+        <summary>
+          <span>📊 Tầng 4 · Xem mô phỏng trực quan Chuỗi số (tùy chọn — mở khi muốn nhìn đồ thị)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="lab-guide">
+          <strong>Hình này vẽ cái gì?</strong> Trục ngang là thứ tự số hạng $k = 1 \dots 25$. <strong>Cột dọc màu vàng</strong> là con số $a_k$ được cộng thêm ở bước $k$. <strong>Đường nối chấm xanh/đỏ</strong> là tổng cộng dồn $S_k = a_1 + a_2 + \dots + a_k$.<br>
+          <strong>Nhìn sao để biết?</strong> Nếu đường chấm <em>nằm ngang dần</em> về 1 mức cố định → <strong>Hội tụ</strong> (xanh). Nếu đường chấm <em>leo mãi lên trời không dừng</em> → <strong>Phân kỳ</strong> (đỏ).
         </div>
 
         <div class="svg-stage">
@@ -1714,28 +2009,14 @@
             <div class="mono-value" id="out-ser-sn">10.4251</div>
           </div>
         </div>
-      </div>
-
-      <div class="figure-card">
-        <div class="figure-label">Phân tích nhận diện &amp; Trình bày chuẩn phòng thi</div>
-        <h3 class="sub-title" id="series-why-title">Tại sao chọn tiêu chuẩn này?</h3>
-        <p class="prose" id="series-why-text" style="font-size: 0.93rem;"></p>
-
-        <details class="solution-box" open>
-          <summary>
-            <span>Lời giải chuẩn trình bày cho bài đang chọn</span>
-            <span data-lucide="chevron-down" aria-hidden="true"></span>
-          </summary>
-          <div class="solution-body" id="series-solution-body"></div>
-        </details>
-      </div>
+      </details>
     </div>
   </section>
 
   <!-- ======================================================================= -->
   <!-- CHẶNG 01: CÂU 1 - ỨNG DỤNG ĐẠO HÀM (2 BỘ ĐỀ SONG SONG)                  -->
   <!-- ======================================================================= -->
-  <section class="chapter-section" id="sec-q1">
+  <section class="chapter-section final-only" id="sec-q1">
     <div class="dossier-bar">
       <div class="dossier-bar-left">
         <span class="dossier-pill">Chặng 01 · Câu 1 (2,0 điểm)</span>
@@ -1749,6 +2030,49 @@
 
     <h2 class="section-title">Câu 1: Tối ưu hóa hàm hợp lý &amp; Bài toán Tốc độ biến thiên (Hai tàu / Trại nuôi cá)</h2>
 
+    <!-- TẦNG 1: MIND MAP CÂU 1 -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy Ứng dụng đạo hàm">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Cấu trúc Câu 1 — 2,0 điểm cuối kỳ)</span>
+        <span class="tag-warm">Chế độ 2 · Thi Lý thuyết MTH00021</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">ỨNG DỤNG ĐẠO HÀM (Câu 1 · 2,0đ)</div>
+        <div class="mm-root-sub">Đạo hàm chính là <strong>tốc độ thay đổi</strong> — bằng 0 khi đồ thị đạt đỉnh/đáy hoặc đứng yên</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">① Tối ưu hóa 1 biến (1đ dễ)</div>
+          <ul class="mm-leaves">
+            <li>Tìm $f'=0$ trên khoảng mở $(0;+\infty)$ hoặc $(0;1)$.</li>
+            <li><strong>Bắt buộc xét dấu / Bảng biến thiên</strong> mới kết luận GTLN!</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">② Related Rates — Hai tàu (1đ)</div>
+          <ul class="mm-leaves">
+            <li>Lập hệ thức Pitago: $D^2(t) = x^2(t) + y^2(t)$.</li>
+            <li><strong>Đạo hàm theo $t$ TRƯỚC</strong>, rồi mới thay $t=4$h!</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-title">③ Mô hình $\frac{dP}{dt}$ — Trại cá (Đề #2)</div>
+          <ul class="mm-leaves">
+            <li>Lượng cá ổn định $\iff \frac{dP}{dt} = 0$.</li>
+            <li>$\frac{dP}{dt} &lt; 0$ với mọi $P&gt;0 \implies$ cá giảm về $0$.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường</div>
+      <p><strong>• Tối ưu hóa (Câu 1a) là gì?</strong> Tưởng tượng leo một ngọn đồi: lúc đi lên độ dốc dương ($L' &gt; 0$), lúc lên tới đỉnh mặt đất phẳng ngang ($L' = 0$), qua khỏi đỉnh đi xuống độ dốc âm ($L' &lt; 0$). Nên bảng biến thiên chính là bằng chứng chứng minh điểm đó là <em>đỉnh cao nhất</em>.</p>
+      <p><strong>• Tỉ lệ biến thiên liên quan (Câu 1b) là gì?</strong> Hai tàu chuyển động đồng thời theo 2 phương vuông góc — khoảng cách $D$ là cạnh huyền tam giác vuông. Lấy đạo hàm theo thời gian $t$ giúp liên kết tốc độ của $A$, $B$ với tốc độ giãn ra/rút ngắn của $D$.</p>
+    </div>
+
     <div class="controls-row">
       <button type="button" class="btn btn-preset is-active" id="btn-q1-exam1" onclick="setQ1Exam('exam1')">Đề chính MTH00021: $L(\lambda)$ &amp; Hai tàu A–B</button>
       <button type="button" class="btn btn-preset" id="btn-q1-exam2" onclick="setQ1Exam('exam2')">Bộ đề bổ trợ #2: Trại nuôi cá $\frac{dP}{dt}$ &amp; $F(p)$</button>
@@ -1757,18 +2081,54 @@
     <!-- ĐỀ CHÍNH MTH00021 - CÂU 1 -->
     <div id="q1-pane-exam1" style="display: grid; gap: var(--space-lg);">
       <!-- CÂU 1A (ĐỀ 1) -->
-      <div class="split-grid">
-        <div class="figure-card lab-container">
-          <div class="figure-label">MTH00021 · Câu 1a · Tối ưu hóa trên $(0; +\infty)$</div>
-          <h3 class="sub-title">Hàm mức độ hợp lý $L(\lambda) = \frac{\lambda^9 e^{-4\lambda}}{96}$</h3>
-          <p class="prose" style="font-size: 0.92rem;">
-            Kéo thanh trượt để quan sát tiếp tuyến đổi độ dốc từ dương sang âm khi $\lambda$ vượt qua điểm dừng $\lambda^* = \frac{9}{4} = 2{,}25$.
-          </p>
+      <div class="figure-card lab-container">
+        <div class="figure-label">Tầng 3 · MTH00021 · Câu 1a · 1,0 điểm (Tối ưu hóa trên $(0;+\infty)$)</div>
+        <h3 class="sub-title">Hàm mức độ hợp lý $L(\lambda) = \frac{\lambda^9 e^{-4\lambda}}{96}$</h3>
+        <p class="prose" style="font-size: 0.93rem; max-width: none;">
+          Nghiệm của $L'(\lambda)=0$ mới chỉ là điểm dừng. Trên khoảng mở $(0;+\infty)$, bạn <strong>bắt buộc xét dấu $L'(\lambda)$ / lập bảng biến thiên</strong> để chứng minh hàm tăng rồi giảm mới được kết luận GTLN toàn cục!
+        </p>
 
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
+          <summary>
+            <span>Xem lời giải 1a (MTH00021) chuẩn trình bày</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="solution-body">
+            <div class="step-item">
+              <span class="step-num">B1</span>
+              <div><strong>Tính đạo hàm $L'(\lambda)$ trên $(0; +\infty)$:</strong>
+                $$L'(\lambda) = \frac{1}{96}\left(9\lambda^8 e^{-4\lambda} - 4\lambda^9 e^{-4\lambda}\right) = \frac{\lambda^8 e^{-4\lambda}}{96}(9 - 4\lambda)$$
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B2</span>
+              <div><strong>Tìm điểm dừng:</strong> Do $\lambda &gt; 0$ và $e^{-4\lambda} &gt; 0$ nên $L'(\lambda) = 0 \iff 9 - 4\lambda = 0 \iff \lambda = \frac{9}{4} = 2{,}25 \in (0;+\infty)$.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B3</span>
+              <div><strong>Xét dấu &amp; Bảng biến thiên:</strong>
+                <br>• Với $\lambda \in (0; \frac{9}{4})$: $9-4\lambda &gt; 0 \implies L'(\lambda) &gt; 0$ ($L$ đồng biến).
+                <br>• Với $\lambda \in (\frac{9}{4}; +\infty)$: $9-4\lambda &lt; 0 \implies L'(\lambda) &lt; 0$ ($L$ nghịch biến).
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">KL</span>
+              <div>Giá trị tham số phù hợp để $L(\lambda)$ đạt giá trị lớn nhất trên $(0;+\infty)$ là <strong>$\lambda = \frac{9}{4}$</strong> (với $L_{\max} \approx 0{,}001900$).</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem đồ thị $L(\lambda)$ &amp; thanh trượt tiếp tuyến (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Đường xanh là giá trị hàm $L(\lambda)$; đường vàng là <em>tiếp tuyến</em> tại điểm bạn đang kéo. Khi đi qua đỉnh $\lambda = 2{,}25$, tiếp tuyến xoay ngang phẳng lì ($L' = 0$).
+          </div>
           <div class="svg-stage">
             <svg id="svg-q1a" viewBox="0 0 600 275" role="img" aria-label="Đồ thị hàm hợp lý L(lambda) đạt cực đại tại 2.25"></svg>
           </div>
-
           <div class="controls-row">
             <div class="field-group">
               <label class="field-label" for="slider-q1a">
@@ -1779,7 +2139,6 @@
             </div>
             <button type="button" class="btn btn-sm" onclick="jumpQ1aOptimal()">Nhảy tới cực đại ($\lambda = 2{,}25$)</button>
           </div>
-
           <div class="stat-pair">
             <div class="mini-stat">
               <div class="figure-label">Giá trị hàm $L(\lambda)$</div>
@@ -1790,66 +2149,73 @@
               <div class="mono-value" id="out-q1a-dL">0.000000</div>
             </div>
           </div>
-        </div>
-
-        <div class="figure-card">
-          <div class="figure-label">Hướng dẫn 1a · 1,0 điểm (Tầng dễ ăn)</div>
-          <h3 class="sub-title">Tại sao không chỉ giải $L'(\lambda) = 0$ là xong?</h3>
-          <p class="prose" style="font-size: 0.93rem;">
-            Nghiệm của $L'(\lambda)=0$ mới chỉ là điểm dừng. Trên khoảng mở $(0;+\infty)$, bạn <strong>bắt buộc xét dấu $L'(\lambda)$ / lập bảng biến thiên</strong> để chứng minh hàm tăng trên $(0; \frac{9}{4})$ và giảm trên $(\frac{9}{4}; +\infty)$ mới được kết luận GTLN toàn cục!
-          </p>
-
-          <details class="solution-box">
-            <summary>
-              <span>Xem lời giải 1a (MTH00021) chuẩn trình bày</span>
-              <span data-lucide="chevron-down" aria-hidden="true"></span>
-            </summary>
-            <div class="solution-body">
-              <div class="step-item">
-                <span class="step-num">B1</span>
-                <div><strong>Tính đạo hàm $L'(\lambda)$ trên $(0; +\infty)$:</strong>
-                  $$L'(\lambda) = \frac{1}{96}\left(9\lambda^8 e^{-4\lambda} - 4\lambda^9 e^{-4\lambda}\right) = \frac{\lambda^8 e^{-4\lambda}}{96}(9 - 4\lambda)$$
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B2</span>
-                <div><strong>Tìm điểm dừng:</strong> Do $\lambda &gt; 0$ và $e^{-4\lambda} &gt; 0$ nên $L'(\lambda) = 0 \iff 9 - 4\lambda = 0 \iff \lambda = \frac{9}{4} = 2{,}25 \in (0;+\infty)$.</div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B3</span>
-                <div><strong>Xét dấu &amp; Bảng biến thiên:</strong>
-                  <br>• Với $\lambda \in (0; \frac{9}{4})$: $9-4\lambda &gt; 0 \implies L'(\lambda) &gt; 0$ ($L$ đồng biến).
-                  <br>• Với $\lambda \in (\frac{9}{4}; +\infty)$: $9-4\lambda &lt; 0 \implies L'(\lambda) &lt; 0$ ($L$ nghịch biến).
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">KL</span>
-                <div>Giá trị tham số phù hợp để $L(\lambda)$ đạt giá trị lớn nhất trên $(0;+\infty)$ là <strong>$\lambda = \frac{9}{4}$</strong> (với $L_{\max} \approx 0{,}001900$).</div>
-              </div>
-            </div>
-          </details>
-        </div>
+        </details>
       </div>
 
       <!-- CÂU 1B (ĐỀ 1) -->
-      <div class="split-grid">
-        <div class="figure-card lab-container">
-          <div class="figure-label">MTH00021 · Câu 1b · Related Rates (Đúng số liệu đề thi gốc)</div>
-          <h3 class="sub-title">Hai tàu A (cách B 150 km về Tây, đi Đông 35 km/h) &amp; B (đi Bắc 25 km/h)</h3>
-          <p class="prose" style="font-size: 0.92rem;">
-            Đề gốc hỏi tốc độ thay đổi khoảng cách lúc <strong>16:00 ($t=4$h)</strong>. Kéo thanh $t$ để thấy: trước $t \approx 2{,}84$h khoảng cách <strong>rút ngắn</strong> ($\frac{dD}{dt}&lt;0$), nhưng tới 16:00 khoảng cách đang <strong>giãn ra</strong> ($\frac{dD}{dt} &gt; 0$)!
-          </p>
+      <div class="figure-card lab-container">
+        <div class="figure-label">Tầng 3 · MTH00021 · Câu 1b · 1,0 điểm (Related Rates — Hai tàu A–B)</div>
+        <h3 class="sub-title">Hai tàu A (cách B 150 km về Tây, đi Đông 35 km/h) &amp; B (đi Bắc 25 km/h)</h3>
+        <p class="prose" style="font-size: 0.93rem; max-width: none;">
+          <strong>Cạm bẫy chết người:</strong> Nếu thay $t=4$ trước khi lấy đạo hàm thì mọi số đều thành hằng số! Ngoài ra phải chọn hệ trục rõ ràng để không sai dấu $x(t)$ khi tàu A tiến gần vị trí cũ của tàu B.
+        </p>
 
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
+          <summary>
+            <span>Xem lời giải 1b (MTH00021) đầy đủ số liệu</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="solution-body">
+            <div class="step-item">
+              <span class="step-num">B1</span>
+              <div><strong>Chọn hệ trục tọa độ:</strong> Gốc $O(0;0)$ là vị trí tàu B lúc 12h trưa ($t=0$); trục $Ox$ hướng Đông, $Oy$ hướng Bắc. Sau $t$ giờ ($t \ge 0$):
+                <br>• Tọa độ tàu A: $x(t) = -150 + 35t \implies \frac{dx}{dt} = 35\text{ (km/h)}$.
+                <br>• Tọa độ tàu B: $y(t) = 25t \implies \frac{dy}{dt} = 25\text{ (km/h)}$.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B2</span>
+              <div><strong>Hệ thức Pitago:</strong> Khoảng cách hai tàu là $D(t) &gt; 0$ thỏa:
+                $$D^2(t) = x^2(t) + y^2(t)$$
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B3</span>
+              <div><strong>Đạo hàm hai vế theo thời gian $t$:</strong>
+                $$2D\frac{dD}{dt} = 2x\frac{dx}{dt} + 2y\frac{dy}{dt} \implies \frac{dD}{dt} = \frac{x\frac{dx}{dt} + y\frac{dy}{dt}}{D}$$
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B4</span>
+              <div><strong>Thế số tại 16h chiều ($t = 4$):</strong>
+                <br>$x(4) = -150 + 35(4) = -10\text{ km}$; $y(4) = 25(4) = 100\text{ km}$.
+                <br>$D(4) = \sqrt{(-10)^2 + 100^2} = \sqrt{10100} = 10\sqrt{101} \approx 100{,}50\text{ km}$.
+                $$\left.\frac{dD}{dt}\right|_{t=4} = \frac{(-10)(35) + (100)(25)}{10\sqrt{101}} = \frac{2150}{10\sqrt{101}} = \frac{215}{\sqrt{101}} \approx +21{,}39\text{ km/h}$$
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">KL</span>
+              <div>Vì $\frac{dD}{dt} &gt; 0$, lúc 4 giờ chiều khoảng cách giữa hai tàu đang <strong>giãn ra</strong> với tốc độ $\frac{215}{\sqrt{101}} \approx 21{,}39\text{ km/h}$.<br><em style="font-size:0.86rem; color:var(--on-surface-variant);">(Lưu ý: Nếu đặt $x(t)=150-35t$ là khoảng cách về phía Tây thì $\frac{dx}{dt}=-35$, tại $t=4$ có $x=10$, tích $x\frac{dx}{dt}=-350$ vẫn cho đúng kết quả $\frac{215}{\sqrt{101}}$!).</em></div>
+            </div>
+          </div>
+        </details>
+
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem mô phỏng chuyển động hai tàu A &amp; B (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Bản đồ tọa độ từ 12h trưa ($t=0$). Chấm xanh dương là tàu A chạy ngang sang Đông; chấm xanh lá là tàu B chạy thẳng lên Bắc; đường vàng là khoảng cách $D(t)$ giữa 2 tàu. Kéo thanh $t$ để thấy trước $t \approx 2{,}84$h hai tàu lại gần nhau ($\frac{dD}{dt}&lt;0$), còn lúc 16:00 ($t=4$h) đang tách xa ($\frac{dD}{dt}&gt;0$).
+          </div>
           <div class="controls-row">
             <button type="button" class="btn btn-preset is-active" id="btn-q1b-stewart" onclick="setQ1bPreset('stewart')">Đề gốc MTH00021 (150 km · 35 &amp; 25)</button>
             <button type="button" class="btn btn-preset" id="btn-q1b-origin" onclick="setQ1bPreset('origin')">Biến thể cùng xuất phát tại O</button>
             <button type="button" class="btn btn-sm" onclick="jumpQ1b4pm()">Nhảy tới 16:00 ($t = 4$h)</button>
           </div>
-
           <div class="svg-stage">
             <svg id="svg-q1b" viewBox="0 0 600 275" role="img" aria-label="Mô phỏng chuyển động hai tàu A hướng Đông và B hướng Bắc"></svg>
           </div>
-
           <div class="controls-row">
             <div class="field-group">
               <label class="field-label" for="slider-q1b-t">
@@ -1867,7 +2233,6 @@
               <input type="number" id="input-q1b-vb" min="5" max="80" step="5" value="25" oninput="updateQ1b()">
             </div>
           </div>
-
           <div class="stat-pair">
             <div class="mini-stat">
               <div class="figure-label">Khoảng cách $D(t)$</div>
@@ -1878,72 +2243,53 @@
               <div class="mono-value" id="out-q1b-dD">+21.39 km/h (giãn ra)</div>
             </div>
           </div>
-        </div>
-
-        <div class="figure-card">
-          <div class="figure-label">Hướng dẫn 1b · 1,0 điểm (Tầng phân hóa)</div>
-          <h3 class="sub-title">Quy tắc 4 bước &amp; Đáp số chính xác đề MTH00021</h3>
-          <p class="prose" style="font-size: 0.93rem;">
-            <strong>Cạm bẫy chết người:</strong> Nếu thay $t=4$ trước khi lấy đạo hàm thì mọi số đều thành hằng số! Ngoài ra phải chọn hệ trục rõ ràng để không sai dấu $x(t)$ khi tàu A tiến gần vị trí cũ của tàu B.
-          </p>
-
-          <details class="solution-box">
-            <summary>
-              <span>Xem lời giải 1b (MTH00021) đầy đủ số liệu</span>
-              <span data-lucide="chevron-down" aria-hidden="true"></span>
-            </summary>
-            <div class="solution-body">
-              <div class="step-item">
-                <span class="step-num">B1</span>
-                <div><strong>Chọn hệ trục tọa độ:</strong> Gốc $O(0;0)$ là vị trí tàu B lúc 12h trưa ($t=0$); trục $Ox$ hướng Đông, $Oy$ hướng Bắc. Sau $t$ giờ ($t \ge 0$):
-                  <br>• Tọa độ tàu A: $x(t) = -150 + 35t \implies \frac{dx}{dt} = 35\text{ (km/h)}$.
-                  <br>• Tọa độ tàu B: $y(t) = 25t \implies \frac{dy}{dt} = 25\text{ (km/h)}$.
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B2</span>
-                <div><strong>Hệ thức Pitago:</strong> Khoảng cách hai tàu là $D(t) &gt; 0$ thỏa:
-                  $$D^2(t) = x^2(t) + y^2(t)$$
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B3</span>
-                <div><strong>Đạo hàm hai vế theo thời gian $t$:</strong>
-                  $$2D\frac{dD}{dt} = 2x\frac{dx}{dt} + 2y\frac{dy}{dt} \implies \frac{dD}{dt} = \frac{x\frac{dx}{dt} + y\frac{dy}{dt}}{D}$$
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B4</span>
-                <div><strong>Thế số tại 16h chiều ($t = 4$):</strong>
-                  <br>$x(4) = -150 + 35(4) = -10\text{ km}$; $y(4) = 25(4) = 100\text{ km}$.
-                  <br>$D(4) = \sqrt{(-10)^2 + 100^2} = \sqrt{10100} = 10\sqrt{101} \approx 100{,}50\text{ km}$.
-                  $$\left.\frac{dD}{dt}\right|_{t=4} = \frac{(-10)(35) + (100)(25)}{10\sqrt{101}} = \frac{2150}{10\sqrt{101}} = \frac{215}{\sqrt{101}} \approx +21{,}39\text{ km/h}$$
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">KL</span>
-                <div>Vì $\frac{dD}{dt} &gt; 0$, lúc 4 giờ chiều khoảng cách giữa hai tàu đang <strong>giãn ra</strong> với tốc độ $\frac{215}{\sqrt{101}} \approx 21{,}39\text{ km/h}$.<br><em style="font-size:0.86rem; color:var(--on-surface-variant);">(Lưu ý: Nếu đặt $x(t)=150-35t$ là khoảng cách về phía Tây thì $\frac{dx}{dt}=-35$, tại $t=4$ có $x=10$, tích $x\frac{dx}{dt}=-350$ vẫn cho đúng kết quả $\frac{215}{\sqrt{101}}$!).</em></div>
-              </div>
-            </div>
-          </details>
-        </div>
+        </details>
       </div>
     </div>
 
     <!-- BỘ ĐỀ BỔ TRỢ #2 (MTH00003) - CÂU 1 -->
     <div id="q1-pane-exam2" class="hidden-pane" style="display: grid; gap: var(--space-lg);">
-      <div class="split-grid">
-        <div class="figure-card lab-container">
-          <div class="figure-label">Bộ đề #2 · Câu 1a · Mô hình tốc độ thay đổi dP/dt</div>
-          <h3 class="sub-title">Trại nuôi cá: $\frac{dP}{dt} = r_0\left(1 - \frac{P}{P_c}\right)P - \beta P$</h3>
-          <p class="prose" style="font-size: 0.92rem;">
-            Với $P_c = 10\,000$, $r_0 = 5\% = 0{,}05$. Kéo tỷ lệ thu hoạch $\beta$ từ $4\%$ lên $5\%$ để thấy nghiệm ổn định $P^* = 2000$ co về $0$ và toàn bộ đồ thị tụt xuống dưới trục hoành!
-          </p>
+      <div class="figure-card lab-container">
+        <div class="figure-label">Tầng 3 · Bộ đề #2 · Câu 1a · 1,0 điểm (Trại nuôi cá)</div>
+        <h3 class="sub-title">Trại nuôi cá: $\frac{dP}{dt} = r_0\left(1 - \frac{P}{P_c}\right)P - \beta P$</h3>
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
+          <summary>
+            <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1a)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="solution-body">
+            <div class="step-item">
+              <span class="step-num">Ý 1</span>
+              <div><strong>(0,25đ) Khi nào lượng cá ổn định?</strong> Lượng cá không thay đổi theo thời gian đồng nghĩa với tốc độ biến thiên bằng không: <strong>$\frac{dP}{dt} = 0$</strong>.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">Ý 2</span>
+              <div><strong>(0,5đ) Với $P_c=10\,000, r_0=0{,}05, \beta=0{,}04$:</strong> Giải phương trình $\frac{dP}{dt} = 0$:
+                $$0{,}05\left(1 - \frac{P}{10\,000}\right)P - 0{,}04P = 0 \iff P\left(0{,}01 - \frac{0{,}05}{10\,000}P\right) = 0$$
+                Do ao có nuôi cá ($P &gt; 0$), ta thu được $P = \frac{0{,}01 \times 10\,000}{0{,}05} = \mathbf{2\,000}$ cá thể.
+              </div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">Ý 3</span>
+              <div><strong>(0,25đ) Khi $\beta = 5\% = 0{,}05$:</strong> Phương trình trở thành:
+                $$\frac{dP}{dt} = 0{,}05\left(1 - \frac{P}{10\,000}\right)P - 0{,}05P = -\frac{0{,}05}{10\,000}P^2 &lt; 0 \quad (\forall P &gt; 0)$$
+                Tốc độ thay đổi luôn âm, nên số lượng cá trong ao sẽ <strong>giảm liên tục về $0$</strong> (ao bị cạn kiệt/tuyệt chủng cá, không thể duy trì lượng cá ổn định khác 0).
+              </div>
+            </div>
+          </div>
+        </details>
 
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem đồ thị Trại nuôi cá khi đổi tỷ lệ thu hoạch $\beta$ (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Đồ thị tốc độ tăng/giảm cá $\frac{dP}{dt}$ theo số cá $P$. Chỗ cắt trục ngang là mức cá ổn định $P^*$. Kéo $\beta$ từ $4\%$ lên $5\%$, toàn bộ đường cong tụt xuống dưới $0$ — nghĩa là cá chỉ có giảm về $0$!
+          </div>
           <div class="svg-stage">
             <svg id="svg-q1-fish" viewBox="0 0 600 275" role="img" aria-label="Đồ thị tốc độ thay đổi lượng cá dP/dt theo số lượng cá P"></svg>
           </div>
-
           <div class="controls-row">
             <div class="field-group">
               <label class="field-label" for="slider-q1-beta">
@@ -1955,7 +2301,6 @@
             <button type="button" class="btn btn-sm" onclick="setFishBeta(0.04)">Đề ý 2: $\beta = 4\%$</button>
             <button type="button" class="btn btn-sm" onclick="setFishBeta(0.05)">Đề ý 3: $\beta = 5\%$</button>
           </div>
-
           <div class="stat-pair">
             <div class="mini-stat">
               <div class="figure-label">Mức cá ổn định dương $P^*$</div>
@@ -1966,44 +2311,41 @@
               <div class="mono-value" id="out-fish-status">Ổn định bền vững</div>
             </div>
           </div>
-        </div>
-
-        <div class="figure-card">
-          <div class="figure-label">Hướng dẫn Bộ đề #2 · Câu 1a (1,0 điểm)</div>
-          <h3 class="sub-title">Giải 3 ý nhỏ của bài toán Trại nuôi cá</h3>
-          <details class="solution-box" open>
-            <summary>
-              <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1a)</span>
-              <span data-lucide="chevron-down" aria-hidden="true"></span>
-            </summary>
-            <div class="solution-body">
-              <div class="step-item">
-                <span class="step-num">Ý 1</span>
-                <div><strong>(0,25đ) Khi nào lượng cá ổn định?</strong> Lượng cá không thay đổi theo thời gian đồng nghĩa với tốc độ biến thiên bằng không: <strong>$\frac{dP}{dt} = 0$</strong>.</div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">Ý 2</span>
-                <div><strong>(0,5đ) Với $P_c=10\,000, r_0=0{,}05, \beta=0{,}04$:</strong> Giải phương trình $\frac{dP}{dt} = 0$:
-                  $$0{,}05\left(1 - \frac{P}{10\,000}\right)P - 0{,}04P = 0 \iff P\left(0{,}01 - \frac{0{,}05}{10\,000}P\right) = 0$$
-                  Do ao có nuôi cá ($P &gt; 0$), ta thu được $P = \frac{0{,}01 \times 10\,000}{0{,}05} = \mathbf{2\,000}$ cá thể.
-                </div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">Ý 3</span>
-                <div><strong>(0,25đ) Khi $\beta = 5\% = 0{,}05$:</strong> Phương trình trở thành:
-                  $$\frac{dP}{dt} = 0{,}05\left(1 - \frac{P}{10\,000}\right)P - 0{,}05P = -\frac{0{,}05}{10\,000}P^2 &lt; 0 \quad (\forall P &gt; 0)$$
-                  Tốc độ thay đổi luôn âm, nên số lượng cá trong ao sẽ <strong>giảm liên tục về $0$</strong> (ao bị cạn kiệt/tuyệt chủng cá, không thể duy trì lượng cá ổn định khác 0).
-                </div>
-              </div>
-            </div>
-          </details>
-        </div>
+        </details>
       </div>
 
-      <div class="split-grid">
-        <div class="figure-card lab-container">
-          <div class="figure-label">Bộ đề #2 · Câu 1b · Tối ưu hóa trên $(0; 1)$</div>
-          <h3 class="sub-title">Hàm mức độ hợp lý $F(p) = p^7(1-p)^3$, $0 &lt; p &lt; 1$</h3>
+      <div class="figure-card lab-container">
+        <div class="figure-label">Tầng 3 · Bộ đề #2 · Câu 1b · 1,0 điểm (Tối ưu hóa $F(p)$)</div>
+        <h3 class="sub-title">Cực đại của $F(p) = p^7(1-p)^3$ trên $(0;1)$</h3>
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
+          <summary>
+            <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1b)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="solution-body">
+            <div class="step-item">
+              <span class="step-num">B1</span>
+              <div><strong>Đạo hàm:</strong> $F'(p) = 7p^6(1-p)^3 - 3p^7(1-p)^2 = p^6(1-p)^2\left[7(1-p) - 3p\right] = p^6(1-p)^2(7 - 10p)$.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B2</span>
+              <div><strong>Điểm dừng:</strong> Với $p \in (0;1)$ thì $p^6(1-p)^2 &gt; 0$, nên $F'(p)=0 \iff 7-10p=0 \iff p = \frac{7}{10} = 0{,}7 \in (0;1)$.</div>
+            </div>
+            <div class="step-item">
+              <span class="step-num">B3</span>
+              <div><strong>Bảng biến thiên:</strong> $F'(p)&gt;0$ trên $(0; 0{,}7)$ (đồng biến) và $F'(p)&lt;0$ trên $(0{,}7; 1)$ (nghịch biến). Vậy $F(p)$ đạt GTLN trên $(0;1)$ tại <strong>$p = 0{,}7$</strong>.</div>
+            </div>
+          </div>
+        </details>
+
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem đồ thị $F(p)$ đạt đỉnh tại $p^*=0{,}7$ (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Đồ thị hàm mức độ hợp lý $F(p)$ trên $(0;1)$, đạt đỉnh duy nhất tại $p = 0{,}7$ nơi đạo hàm $F'(p) = 0$.
+          </div>
           <div class="svg-stage">
             <svg id="svg-q1-fp" viewBox="0 0 600 265" role="img" aria-label="Đồ thị hàm F(p) = p^7(1-p)^3 đạt cực đại tại p = 0.7"></svg>
           </div>
@@ -2021,32 +2363,7 @@
             <div class="mini-stat"><div class="figure-label">$F(p)$</div><div class="mono-value" id="out-fp-val">0.002224</div></div>
             <div class="mini-stat"><div class="figure-label">$F'(p)$</div><div class="mono-value" id="out-fp-der">0.000000</div></div>
           </div>
-        </div>
-
-        <div class="figure-card">
-          <div class="figure-label">Hướng dẫn Bộ đề #2 · Câu 1b (1,0 điểm)</div>
-          <h3 class="sub-title">Cực đại của $F(p) = p^7(1-p)^3$ trên $(0;1)$</h3>
-          <details class="solution-box" open>
-            <summary>
-              <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1b)</span>
-              <span data-lucide="chevron-down" aria-hidden="true"></span>
-            </summary>
-            <div class="solution-body">
-              <div class="step-item">
-                <span class="step-num">B1</span>
-                <div><strong>Đạo hàm:</strong> $F'(p) = 7p^6(1-p)^3 - 3p^7(1-p)^2 = p^6(1-p)^2\left[7(1-p) - 3p\right] = p^6(1-p)^2(7 - 10p)$.</div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B2</span>
-                <div><strong>Điểm dừng:</strong> Với $p \in (0;1)$ thì $p^6(1-p)^2 &gt; 0$, nên $F'(p)=0 \iff 7-10p=0 \iff p = \frac{7}{10} = 0{,}7 \in (0;1)$.</div>
-              </div>
-              <div class="step-item">
-                <span class="step-num">B3</span>
-                <div><strong>Bảng biến thiên:</strong> $F'(p)&gt;0$ trên $(0; 0{,}7)$ (đồng biến) và $F'(p)&lt;0$ trên $(0{,}7; 1)$ (nghịch biến). Vậy $F(p)$ đạt GTLN trên $(0;1)$ tại <strong>$p = 0{,}7$</strong>.</div>
-              </div>
-            </div>
-          </details>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -2068,14 +2385,100 @@
 
     <h2 class="section-title">Câu 2: Đa thức Taylor &amp; Khống chế sai số Lagrange (Đã đồng bộ trọn vẹn cả 2 đề)</h2>
 
+    <!-- TẦNG 1: MIND MAP TAYLOR -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy chuyên đề Đa thức Taylor">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Đúng 4 ý cố định trong đề thi)</span>
+        <span class="tag-warm">Thi Thực hành 30/12 + Câu 2 Cuối kỳ</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">ĐA THỨC TAYLOR $T_n(x)$ quanh tâm $a$</div>
+        <div class="mm-root-sub">Biến hàm khó ($\sin, \ln$) thành <strong>đa thức đơn giản</strong> quanh điểm dễ tính $a$</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">① Ý 2a · Xấp xỉ tuyến tính ($n=1$)</div>
+          <ul class="mm-leaves">
+            <li>$f(x) \approx T_1(x) = f(a) + f'(a)(x-a)$</li>
+            <li>Chỉ là đường thẳng tiếp tuyến tại $x=a$.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">② Ý 2b · Đa thức bậc 4 ($n=4$)</div>
+          <ul class="mm-leaves">
+            <li>$T_4(x) = \sum_{k=0}^{4} \frac{f^{(k)}(a)}{k!}(x-a)^k$</li>
+            <li>Đề đã cho sẵn bảng $\frac{f^{(k)}(0)}{k!}$ thì <strong>ghép thẳng, không chia $k!$ nữa!</strong></li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-title">③ Ý 2c · Sai số Lagrange $|R_n(x)|$</div>
+          <ul class="mm-leaves">
+            <li>$|R_n(x)| \le \frac{M}{(n+1)!}|x-a|_{\max}^{n+1}$</li>
+            <li>$M$ là số lớn nhất chặn $|f^{(n+1)}(\xi)|$ trên miền xét.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b4">
+          <div class="mm-branch-title">④ Ý 2d · Bấm máy Casio</div>
+          <ul class="mm-leaves">
+            <li>Bắt buộc chuyển máy sang <strong>Radian (chữ R)</strong>!</li>
+            <li>Lấy đủ <strong>8 chữ số thập phân</strong> rồi lấy trị tuyệt đối hiệu 2 số.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường</div>
+      <p><strong>• Tại sao lại có Đa thức Taylor?</strong> Máy tính hay con người không thể nhẩm trực tiếp $\sin 36^\circ$ hay $\ln(1{,}1)$, vì hàm cong rất khó tính. Ý tưởng của Taylor là: ở gần một điểm "đẹp" $a$ (như $a=0$ vì $\sin 0, \cos 0$ thuộc lòng, hoặc $a=1$ vì $\ln 1 = 0$), ta thay đường cong phức tạp đó bằng <strong>một đa thức cộng–trừ–nhân–chia thông thường</strong>.</p>
+      <p><strong>• Bậc $n$ và Dư số $R_n(x)$ là gì?</strong> Bậc $n$ càng lớn (từ đường thẳng $T_1$ lên bậc bốn $T_4$), đa thức càng uốn sát vào đường cong thật. Phần hở tối đa còn sót lại giữa hàm thật $f(x)$ và đa thức $T_n(x)$ gọi là <strong>Dư số Lagrange $R_n(x)$</strong> — đề yêu cầu $R_n \le 10^{-3}$ nghĩa là cho phép lệch tối đa $0{,}001$.</p>
+    </div>
+
     <div class="controls-row">
       <button type="button" class="btn btn-preset is-active" id="btn-q2-sin" onclick="setQ2Preset('sin')">Đề chính MTH00021: $f(x)=\sin(2x+\frac{\pi}{6}),\;a=0$</button>
       <button type="button" class="btn btn-preset" id="btn-q2-ln" onclick="setQ2Preset('ln')">Bộ đề #2 (cô giải trên bảng): $f(x)=x^2\ln x,\;a=1$</button>
     </div>
 
-    <div class="split-grid">
-      <div class="figure-card lab-container">
-        <div class="figure-label">Phòng thí nghiệm 2 · So sánh $f(x)$ và đa thức $T_n(x)$</div>
+    <!-- TẦNG 3: BẢNG HỆ SỐ, LAGRANGE & LỜI GIẢI CHI TIẾT (HIỂN THỊ TRƯỚC) -->
+    <div class="figure-card lab-container">
+      <div class="figure-label">Tầng 3 · Bảng hệ số Taylor, Đánh giá sai số Lagrange &amp; Lời giải từng bước</div>
+      <h3 class="sub-title" id="q2-table-title">Bảng hệ số Taylor của $f(x)=\sin(2x+\frac{\pi}{6})$ tại $a=0$</h3>
+
+      <div class="table-wrap" style="margin-bottom: var(--space-md);">
+        <table class="briefing-table" id="q2-coeff-table">
+          <thead>
+            <tr>
+              <th>$k$</th>
+              <th id="q2-col-mid">$f^{(k)}(x)/k!$ (theo đề gốc)</th>
+              <th class="num">$f^{(k)}(a)/k!$</th>
+            </tr>
+          </thead>
+          <tbody id="q2-coeff-tbody"></tbody>
+        </table>
+      </div>
+
+      <div class="aside-box" id="q2-lagrange-box" style="margin-bottom: var(--space-md);"></div>
+
+      <details class="solution-box" open style="margin-bottom: var(--space-md);">
+        <summary>
+          <span id="q2-sol-summary">Xem lời giải đầy đủ Đề chính MTH00021 (2a – 2b – 2c – 2d)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="solution-body" id="q2-solution-body"></div>
+      </details>
+
+      <!-- TẦNG 4: LAB ĐỒ THỊ THU GỌN -->
+      <details class="lab-toggle">
+        <summary>
+          <span>📊 Tầng 4 · Xem mô phỏng trực quan so sánh $f(x)$ và $T_n(x)$ (tùy chọn)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="lab-guide">
+          <strong>Hình này vẽ cái gì?</strong> <strong>Đường xanh đậm</strong> là hàm thật $f(x)$. <strong>Đường vàng nét đứt</strong> là đa thức xấp xỉ $T_n(x)$. Vùng xám là đoạn đề bài yêu cầu đánh giá sai số.<br>
+          <strong>Thử kéo xem:</strong> Đổi bậc từ $n=1$ lên $n=4$ ở ô chọn bên dưới — bạn sẽ thấy đường vàng nét đứt ôm khít dần vào đường xanh đậm, và con số <em>Sai số thực tế</em> tụt xuống gần như bằng $0$!
+        </div>
+
         <h3 class="sub-title" id="q2-lab-title">Đồ thị $f(x) = \sin(2x + \frac{\pi}{6})$ và các đa thức Taylor quanh $a = 0$</h3>
 
         <div class="controls-row">
@@ -2120,42 +2523,14 @@
             <div class="mono-value" id="out-q2-bound">0.00026042</div>
           </div>
         </div>
-      </div>
-
-      <div class="figure-card">
-        <div class="figure-label">Bảng hệ số Taylor &amp; Đánh giá sai số Lagrange</div>
-        <h3 class="sub-title" id="q2-table-title">Bảng hệ số Taylor của $f(x)=\sin(2x+\frac{\pi}{6})$ tại $a=0$</h3>
-
-        <div class="table-wrap" style="margin-bottom: var(--space-md);">
-          <table class="briefing-table" id="q2-coeff-table">
-            <thead>
-              <tr>
-                <th>$k$</th>
-                <th id="q2-col-mid">$f^{(k)}(x)/k!$ (theo đề gốc)</th>
-                <th class="num">$f^{(k)}(a)/k!$</th>
-              </tr>
-            </thead>
-            <tbody id="q2-coeff-tbody"></tbody>
-          </table>
-        </div>
-
-        <div class="aside-box" id="q2-lagrange-box" style="margin-bottom: var(--space-md);"></div>
-
-        <details class="solution-box">
-          <summary>
-            <span id="q2-sol-summary">Xem lời giải đầy đủ Đề chính MTH00021 (2a – 2b – 2c – 2d)</span>
-            <span data-lucide="chevron-down" aria-hidden="true"></span>
-          </summary>
-          <div class="solution-body" id="q2-solution-body"></div>
-        </details>
-      </div>
+      </details>
     </div>
   </section>
 
   <!-- ======================================================================= -->
   <!-- CHẶNG 03: CÂU 3 - TÍCH PHÂN XÁC ĐỊNH & TỔNG RIEMANN (2 BỘ ĐỀ)           -->
   <!-- ======================================================================= -->
-  <section class="chapter-section" id="sec-q3">
+  <section class="chapter-section final-only" id="sec-q3">
     <div class="dossier-bar">
       <div class="dossier-bar-left">
         <span class="dossier-pill">Chặng 03 · Câu 3 (2,0 điểm)</span>
@@ -2169,18 +2544,83 @@
 
     <h2 class="section-title">Câu 3: Tính chính xác &amp; Xấp xỉ Tổng trung điểm $M_n$ (Đã hiệu chỉnh số học chuẩn 6 chữ số)</h2>
 
+    <!-- TẦNG 1: MIND MAP CÂU 3 -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy Tổng Riemann trung điểm">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Đúng 4 ý cố định trong Câu 3)</span>
+        <span class="tag-warm">Chế độ 2 · Thi Lý thuyết MTH00021</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">TÍCH PHÂN &amp; TỔNG TRUNG ĐIỂM $M_n$</div>
+        <div class="mm-root-sub">Tính diện tích chính xác bằng đổi biến, sau đó xấp xỉ bằng $n$ hình chữ nhật đều</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">① Ý 3a · Tính chính xác $I$</div>
+          <ul class="mm-leaves">
+            <li>Đổi biến $u = -x^3$ (hoặc $-x^2$).</li>
+            <li>Đổi cận ngay &amp; áp dụng Newton–Leibniz.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">② Ý 3b &amp; 3d · Tổng $M_n$ (Casio $\sum$)</div>
+          <ul class="mm-leaves">
+            <li>$\Delta x = \frac{b-a}{n}$; điểm giữa $\bar{x}_i = a + (i - \frac{1}{2})\Delta x$.</li>
+            <li>$M_n = \Delta x \sum_{i=1}^n f(\bar{x}_i)$ (lấy <strong>6 chữ số</strong>).</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-title">③ Ý 3c · Chặn sai số $|I - M_n|$</div>
+          <ul class="mm-leaves">
+            <li>Tìm $K$ đơn giản sao cho $|f''(x)| \le K$ trên $[a;b]$.</li>
+            <li>Giải $\frac{K(b-a)^3}{24n^2} \le 10^{-3} \implies$ lấy số nguyên $n$ làm tròn lên!</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường</div>
+      <p><strong>• Tổng Riemann trung điểm $M_n$ là gì?</strong> Tưởng tượng bạn muốn đo diện tích dưới một mái vòm cong trên đoạn $[0; 1]$. Bạn cắt nó thành $n$ cột hình chữ nhật đứng cạnh nhau có độ rộng bằng nhau ($\Delta x = \frac{1}{n}$). Chiều cao mỗi cột lấy đúng tại <strong>điểm chính giữa</strong> đáy cột ($\bar{x}_i$), rồi cộng diện tích cả $n$ cột lại — càng cắt nhiều cột ($n$ càng lớn), tổng $M_n$ càng sát diện tích thật $I$.</p>
+    </div>
+
     <div class="controls-row">
       <button type="button" class="btn btn-preset is-active" id="btn-q3-exam1" onclick="setQ3Exam('exam1')">Đề chính MTH00021: $f(x)=x^2 e^{-x^3}$ trên $[0;1]$</button>
       <button type="button" class="btn btn-preset" id="btn-q3-exam2" onclick="setQ3Exam('exam2')">Bộ đề #2 (cô giải trên bảng): $f(x)=2x e^{-x^2}$ trên $[0;1]$</button>
     </div>
 
-    <div class="split-grid">
-      <div class="figure-card lab-container">
-        <div class="figure-label">Phòng thí nghiệm 3 · Tổng Riemann trung điểm trên $[0; 1]$</div>
+    <!-- TẦNG 3: LỜI GIẢI CHI TIẾT & MẸO CASIO (HIỂN THỊ TRƯỚC) -->
+    <div class="figure-card lab-container">
+      <div class="figure-label">Tầng 3 · Lời giải đầy đủ 4 ý &amp; Mẹo bấm tổng $\sum$ trên Casio</div>
+      <details class="solution-box" open style="margin-bottom: var(--space-md);">
+        <summary>
+          <span id="q3-sol-summary">Xem lời giải đầy đủ Đề chính MTH00021 (3a – 3b – 3c – 3d)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="solution-body" id="q3-solution-body"></div>
+      </details>
+
+      <div class="aside-box" style="margin-bottom: var(--space-md); padding: var(--space-sm) var(--space-md);">
+        <div class="aside-title">Mẹo bấm tổng $\sum$ trên Casio (20 giây xong $M_{10}, M_{18}, M_{23}$)</div>
+        <div style="font-size: 0.87rem;">
+          Thay vì cộng tay 18 số hạng dễ sai, dùng phím tổng $\sum$: nhập biểu thức $\frac{1}{n} \cdot f\!\left(\frac{X - 0.5}{n}\right)$ với $X$ chạy từ $1$ đến $n$ (ví dụ $M_{18}$ Đề 1: <code>Σ(((X-0.5)/18)² × e^(-((X-0.5)/18)³) × (1/18), X, 1, 18)</code> = <strong>0.210754</strong>).
+        </div>
+      </div>
+
+      <!-- TẦNG 4: LAB ĐỒ THỊ & BẢNG ĐOẠN CON THU GỌN -->
+      <details class="lab-toggle">
+        <summary>
+          <span>📊 Tầng 4 · Xem mô phỏng $n$ hình chữ nhật trung điểm &amp; bảng từng đoạn (tùy chọn)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="lab-guide">
+          <strong>Hình này vẽ cái gì?</strong> Đường xanh đậm là hàm thật $f(x)$; các <strong>cột vàng</strong> là $n$ hình chữ nhật trung điểm với dấu chấm ngay giữa đỉnh mỗi cột. Kéo $n$ tăng lên để thấy các cột vàng ôm khít dần đường xanh và con số <em>Sai số thực tế</em> nhỏ dần!
+        </div>
+
         <h3 class="sub-title" id="q3-lab-title">Quan sát $n$ hình chữ nhật trung điểm ôm sát $f(x) = x^2 e^{-x^3}$</h3>
-
         <div class="controls-row" id="q3-preset-btns"></div>
-
         <div class="svg-stage">
           <svg id="svg-q3" viewBox="0 0 600 285" role="img" aria-label="Tổng Riemann trung điểm Mn trên [0,1]"></svg>
         </div>
@@ -2199,7 +2639,7 @@
           </div>
         </div>
 
-        <div class="stat-pair">
+        <div class="stat-pair" style="margin-bottom: var(--space-md);">
           <div class="mini-stat">
             <div class="figure-label" id="lbl-q3-exact">Chính xác $I = \frac{1-e^{-1}}{3}$</div>
             <div class="mono-value" id="out-q3-exact">0.210707</div>
@@ -2218,19 +2658,8 @@
           </div>
         </div>
 
-        <div class="aside-box" style="margin-top: var(--space-md); padding: var(--space-sm) var(--space-md);">
-          <div class="aside-title">Mẹo bấm tổng $\sum$ trên Casio (20 giây xong $M_{10}, M_{18}, M_{23}$)</div>
-          <div style="font-size: 0.87rem;">
-            Thay vì cộng tay 18 số hạng dễ sai, dùng phím tổng $\sum$: nhập biểu thức $\frac{1}{n} \cdot f\!\left(\frac{X - 0.5}{n}\right)$ với $X$ chạy từ $1$ đến $n$ (ví dụ $M_{18}$ Đề 1: <code>Σ(((X-0.5)/18)² × e^(-((X-0.5)/18)³) × (1/18), X, 1, 18)</code> = <strong>0.210754</strong>).
-          </div>
-        </div>
-      </div>
-
-      <div class="figure-card">
-        <div class="figure-label">Bảng chi tiết các đoạn con &amp; Lời giải chuẩn</div>
-        <h3 class="sub-title">Giá trị điểm mẫu $\bar{x}_i = x_i - \frac{1}{2}\Delta x$ (đang hiện <span id="q3-table-n">n = 10</span>)</h3>
-
-        <div class="table-wrap" style="max-height: 235px; overflow-y: auto; margin-bottom: var(--space-md);">
+        <h3 class="sub-title">Bảng điểm mẫu $\bar{x}_i = x_i - \frac{1}{2}\Delta x$ (đang hiện <span id="q3-table-n">n = 10</span>)</h3>
+        <div class="table-wrap" style="max-height: 235px; overflow-y: auto;">
           <table class="briefing-table">
             <thead>
               <tr>
@@ -2243,15 +2672,7 @@
             <tbody id="q3-tbody"></tbody>
           </table>
         </div>
-
-        <details class="solution-box">
-          <summary>
-            <span id="q3-sol-summary">Xem lời giải đầy đủ Đề chính MTH00021 (3a – 3b – 3c – 3d)</span>
-            <span data-lucide="chevron-down" aria-hidden="true"></span>
-          </summary>
-          <div class="solution-body" id="q3-solution-body"></div>
-        </details>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -2272,6 +2693,50 @@
 
     <h2 class="section-title">Câu 4: Phân biệt Loại 2 (tiệm cận đứng) &amp; Loại 1 (cận vô cực) qua giới hạn $\lim$</h2>
 
+    <!-- TẦNG 1: MIND MAP TÍCH PHÂN SUY RỘNG -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy Tích phân suy rộng">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Phân biệt rạch ròi Loại 1 vs Loại 2)</span>
+        <span class="tag-warm">Thi Thực hành 30/12 + Câu 4 Cuối kỳ</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">TÍCH PHÂN SUY RỘNG (Tích phân có "chỗ vô cực")</div>
+        <div class="mm-root-sub">Tên chung cho mọi tích phân không thể thay trực tiếp 2 cận vào công thức Newton–Leibniz</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">∞ Loại 1 · Cận là vô cực ($\pm\infty$)</div>
+          <ul class="mm-leaves">
+            <li>Ví dụ: $\int_0^{+\infty} e^{-\sqrt{x}}dx$ hoặc $\int_1^{+\infty} \frac{dx}{\sqrt{x}(x+4)}$.</li>
+            <li><strong>Cách viết chuẩn:</strong> Thay $+\infty$ bằng $t$, đặt $\lim_{t\to+\infty}$ ra ngoài dấu tích phân.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b4">
+          <div class="mm-branch-title">⚠ Loại 2 · Hàm bị "vỡ" (mẫu $= 0$)</div>
+          <ul class="mm-leaves">
+            <li>Cận là số thường nhưng tại 1 cận $c$ thì <strong>mẫu số bằng 0</strong> (vd $\int_1^e \frac{dx}{x(\ln^2 x-1)}$ vỡ ở $e$).</li>
+            <li><strong>Cách viết chuẩn:</strong> Thay cận vỡ $c$ bằng $t$, đặt $\lim_{t\to c^\pm}$ ra ngoài.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">✓ Quy tắc chung &amp; Kết luận</div>
+          <ul class="mm-leaves">
+            <li>Đổi biến $u$ hay $s$ → <strong>bắt buộc đổi cận ngay</strong>.</li>
+            <li>Kết quả $\lim$ ra <strong>số hữu hạn</strong> $\implies$ <strong>Hội tụ</strong>.</li>
+            <li>Kết quả $\lim$ ra <strong>$\pm\infty$</strong> $\implies$ <strong>Phân kỳ</strong>.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường</div>
+      <p><strong>• Tích phân bình thường vs Suy rộng:</strong> Tích phân cấp 3 giống như tính diện tích 1 mảnh ruộng có hàng rào kín 2 đầu và chiều cao hữu hạn. Còn <strong>Tích phân suy rộng</strong> là mảnh ruộng bị "hở" ở vô cực: hoặc <em>đáy kéo dài mãi tới vô tận</em> (<strong>Loại 1</strong>), hoặc <em>chiều cao vọt lên vách núi / tụt xuống hố sâu vô tận</em> do mẫu số bằng $0$ (<strong>Loại 2</strong>).</p>
+      <p><strong>• Tại sao bắt buộc phải viết $\lim$?</strong> Vì $\infty$ không phải là một con số để bấm thay vào công thức! Ta phải "tạm đóng rào" tại một số $t$ bình thường, tính xong rồi mới đẩy $t$ tiến dần ra vô cực (hoặc tiến sát hố sâu $c$) bằng $\lim$.</p>
+    </div>
+
     <div class="controls-row">
       <button type="button" class="btn btn-preset is-active" id="btn-q4-exam1" onclick="setQ4Exam('exam1')">Đề chính MTH00021: $\int_1^e \frac{dx}{x(\ln^2 x-1)}$ &amp; $\int_0^\infty e^{-\sqrt{x}}dx$</button>
       <button type="button" class="btn btn-preset" id="btn-q4-exam2" onclick="setQ4Exam('exam2')">Bộ đề #2 (cô giải trên bảng): $\int_0^{\ln 2} \frac{e^x}{\sqrt{e^x-1}}dx$ &amp; $\int_1^\infty \frac{dx}{\sqrt{x}(x+4)}$</button>
@@ -2280,75 +2745,89 @@
     <div class="split-equal">
       <!-- 4A (LOẠI 2) -->
       <div class="figure-card lab-container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); gap: var(--space-sm); flex-wrap: wrap;">
           <span class="figure-label" id="q4a-label">Câu 4a · Loại 2 (bất thường tại $x=e$)</span>
           <span class="tag-status tag-div" id="q4a-badge">Phân kỳ ($-\infty$)</span>
         </div>
         <h3 class="sub-title" id="q4a-title">$\int_1^e \frac{1}{x(\ln^2 x - 1)}\,dx$</h3>
         <p class="prose" id="q4a-desc" style="font-size: 0.92rem;"></p>
 
-        <div class="svg-stage">
-          <svg id="svg-q4a" viewBox="0 0 540 255" role="img" aria-label="Đồ thị tích phân suy rộng loại 2"></svg>
-        </div>
-
-        <div class="controls-row">
-          <div class="field-group">
-            <label class="field-label" for="slider-q4a">
-              <span id="lbl-q4a-slider">Cận trên $t \to e^-$ ($e \approx 2{,}7183$)</span>
-              <span class="mono-value" id="val-q4a-t">t = 2.650</span>
-            </label>
-            <input type="range" id="slider-q4a" min="1.2" max="2.715" step="0.005" value="2.65" oninput="updateQ4a(this.value)">
-          </div>
-        </div>
-
-        <div class="mini-stat" style="margin-bottom: var(--space-md);">
-          <div class="figure-label" id="q4a-formula-lbl">Giá trị tích phân $\int_1^t f(x)\,dx$</div>
-          <div class="mono-value" id="out-q4a-val">-1.832</div>
-        </div>
-
-        <details class="solution-box">
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
           <summary>
-            <span>Xem lời giải 4a chuẩn trình bày</span>
+            <span>Tầng 3 · Xem lời giải 4a chuẩn trình bày</span>
             <span data-lucide="chevron-down" aria-hidden="true"></span>
           </summary>
           <div class="solution-body" id="q4a-solution-body"></div>
+        </details>
+
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem mô phỏng diện tích khi kéo cận $t$ (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Đường nét đứt đỏ là "vách hố" (tiệm cận đứng nơi mẫu $=0$). Vùng tô màu là diện tích tính được từ cận thường đến cận $t$. Kéo thanh $t$ sát vào vách đỏ: nếu con số diện tích <em>vọt ra $-\infty$</em> → <strong>Phân kỳ</strong>; nếu <em>dừng lại ở số $2$</em> → <strong>Hội tụ</strong>.
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-q4a" viewBox="0 0 540 255" role="img" aria-label="Đồ thị tích phân suy rộng loại 2"></svg>
+          </div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="slider-q4a">
+                <span id="lbl-q4a-slider">Cận trên $t \to e^-$ ($e \approx 2{,}7183$)</span>
+                <span class="mono-value" id="val-q4a-t">t = 2.650</span>
+              </label>
+              <input type="range" id="slider-q4a" min="1.2" max="2.715" step="0.005" value="2.65" oninput="updateQ4a(this.value)">
+            </div>
+          </div>
+          <div class="mini-stat">
+            <div class="figure-label" id="q4a-formula-lbl">Giá trị tích phân $\int_1^t f(x)\,dx$</div>
+            <div class="mono-value" id="out-q4a-val">-1.832</div>
+          </div>
         </details>
       </div>
 
       <!-- 4B (LOẠI 1) -->
       <div class="figure-card lab-container">
-        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs);">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--space-xs); gap: var(--space-sm); flex-wrap: wrap;">
           <span class="figure-label" id="q4b-label">Câu 4b · Loại 1 (cận trên $+\infty$)</span>
           <span class="tag-status tag-conv" id="q4b-badge">Hội tụ (= 2)</span>
         </div>
         <h3 class="sub-title" id="q4b-title">$\int_0^{+\infty} e^{-\sqrt{x}}\,dx$</h3>
         <p class="prose" id="q4b-desc" style="font-size: 0.92rem;"></p>
 
-        <div class="svg-stage">
-          <svg id="svg-q4b" viewBox="0 0 540 255" role="img" aria-label="Đồ thị tích phân suy rộng loại 1"></svg>
-        </div>
-
-        <div class="controls-row">
-          <div class="field-group">
-            <label class="field-label" for="slider-q4b">
-              <span>Cận trên $t \to +\infty$</span>
-              <span class="mono-value" id="val-q4b-t">t = 12.0</span>
-            </label>
-            <input type="range" id="slider-q4b" min="1" max="45" step="0.5" value="12" oninput="updateQ4b(this.value)">
-          </div>
-        </div>
-
-        <div class="mini-stat" style="margin-bottom: var(--space-md);">
-          <div class="figure-label" id="q4b-formula-lbl">Diện tích $\int_0^t f(x)\,dx$</div>
-          <div class="mono-value" id="out-q4b-val">1.72094</div>
-        </div>
-
-        <details class="solution-box">
+        <details class="solution-box" open style="margin-bottom: var(--space-md);">
           <summary>
-            <span>Xem lời giải 4b chuẩn trình bày</span>
+            <span>Tầng 3 · Xem lời giải 4b chuẩn trình bày</span>
             <span data-lucide="chevron-down" aria-hidden="true"></span>
           </summary>
           <div class="solution-body" id="q4b-solution-body"></div>
+        </details>
+
+        <details class="lab-toggle">
+          <summary>
+            <span>📊 Tầng 4 · Xem mô phỏng diện tích khi kéo $t \to +\infty$ (tùy chọn)</span>
+            <span data-lucide="chevron-down" aria-hidden="true"></span>
+          </summary>
+          <div class="lab-guide">
+            <strong>Hình này vẽ cái gì?</strong> Vùng xanh là diện tích dưới đường cong tính đến mốc $t$. Kéo $t$ càng lớn sang phải, đuôi đồ thị càng ép sát trục $0$ khiến diện tích cộng thêm bé tí và <em>dừng lại ở đúng 1 con số hữu hạn</em> → <strong>Hội tụ</strong>.
+          </div>
+          <div class="svg-stage">
+            <svg id="svg-q4b" viewBox="0 0 540 255" role="img" aria-label="Đồ thị tích phân suy rộng loại 1"></svg>
+          </div>
+          <div class="controls-row">
+            <div class="field-group">
+              <label class="field-label" for="slider-q4b">
+                <span>Cận trên $t \to +\infty$</span>
+                <span class="mono-value" id="val-q4b-t">t = 12.0</span>
+              </label>
+              <input type="range" id="slider-q4b" min="1" max="45" step="0.5" value="12" oninput="updateQ4b(this.value)">
+            </div>
+          </div>
+          <div class="mini-stat">
+            <div class="figure-label" id="q4b-formula-lbl">Diện tích $\int_0^t f(x)\,dx$</div>
+            <div class="mono-value" id="out-q4b-val">1.72094</div>
+          </div>
         </details>
       </div>
     </div>
@@ -2371,13 +2850,79 @@
 
     <h2 class="section-title" id="q5-main-title">Câu 5: Tìm bán kính &amp; miền hội tụ của chuỗi $\sum_{n=1}^{+\infty} \frac{2}{n\cdot 27^n}(x-1)^{3n}$</h2>
 
+    <!-- TẦNG 1: MIND MAP CHUỖI LŨY THỪA -->
+    <div class="mindmap-card" aria-label="Sơ đồ tư duy Chuỗi lũy thừa">
+      <div class="mm-header">
+        <span class="figure-label" style="color: var(--secondary);">Tầng 1 · Mind Map (Dạng bài khuôn mẫu dễ ăn 2đ nhất!)</span>
+        <span class="tag-warm">Thi Thực hành 30/12 + Câu 5 Cuối kỳ</span>
+      </div>
+      <div class="mm-root-wrap">
+        <div class="mm-root">CHUỖI LŨY THỪA $\sum c_n (x - a)^n$</div>
+        <div class="mm-root-sub">Khác Chuỗi số ở chỗ <strong>có thêm ẩn $x$</strong> — đề hỏi vùng giá trị của $x$ để chuỗi hội tụ</div>
+      </div>
+      <div class="mm-stem"></div>
+      <div class="mm-branches">
+        <div class="mm-branch mm-b1">
+          <div class="mm-branch-title">① Bản chất &amp; 2 khái niệm</div>
+          <ul class="mm-leaves">
+            <li><strong>Tâm $a$:</strong> Chỗ làm $(x-a)=0$ (luôn hội tụ ở đó).</li>
+            <li><strong>Bán kính $R$:</strong> Nửa độ dài khoảng hội tụ $(a-R; a+R)$.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b2">
+          <div class="mm-branch-title">② Bước 1–2 · D'Alembert tìm $R$</div>
+          <ul class="mm-leaves">
+            <li>Tính $L(x) = \lim_{n\to\infty}\left|\frac{u_{n+1}(x)}{u_n(x)}\right|$.</li>
+            <li>Giải $L(x) &lt; 1 \implies$ ra khoảng mở $(x_1; x_2)$. Khi đó $R = \frac{x_2 - x_1}{2}$.</li>
+          </ul>
+        </div>
+        <div class="mm-branch mm-b3">
+          <div class="mm-branch-title">③ Bước 3–4 · Xét riêng 2 biên ($L=1$)</div>
+          <ul class="mm-leaves">
+            <li>Thay $x = x_1$ và $x = x_2$ vào đề để biến thành <strong>Chuỗi số</strong>.</li>
+            <li>Dùng lại kiến thức Chặng TH (Leibniz / Chuỗi-$p$) để chọn ngoặc vuông <code>[</code> (HT) hay tròn <code>(</code> (PK).</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- TẦNG 2: GIẢI THÍCH ĐỜI THƯỜNG -->
+    <div class="plain-box">
+      <div class="plain-title">Tầng 2 · Giải thích bằng tiếng đời thường</div>
+      <p><strong>• Tại sao gọi là "Bán kính $R$"?</strong> Tưởng tượng bạn đứng ở <strong>Tâm $a$</strong> (ví dụ $a=1$), căng một sợi dây dài $R=3$ sang hai bên (trái chạm $1-3 = -2$, phải chạm $1+3 = 4$). Mọi số $x$ đứng <em>bên trong</em> sợi dây $(-2; 4)$ đều an toàn (hội tụ tuyệt đối); mọi số $x$ đứng <em>bên ngoài</em> đều nổ ra vô cực (phân kỳ).</p>
+      <p><strong>• Còn đúng 2 vạch ranh giới $x=-2$ và $x=4$ thì sao?</strong> Tiêu chuẩn D'Alembert cho $L=1$ (nó "bó tay" không kết luận được ở 2 biên). Vì thế bạn <strong>phải thay từng biên vào đề gốc</strong> rồi kiểm tra bằng Leibniz hoặc chuỗi-$p$ — làm xong là ăn trọn 2,0 điểm!</p>
+    </div>
+
     <div class="controls-row">
       <button type="button" class="btn btn-preset is-active" id="btn-q5-exam1" onclick="setQ5Exam('exam1')">Đề chính MTH00021: $\sum_{n=1}^\infty \frac{2}{n\cdot 27^n}(x-1)^{3n}$ ($R=3$)</button>
       <button type="button" class="btn btn-preset" id="btn-q5-exam2" onclick="setQ5Exam('exam2')">Bộ đề #2 (cô giải trên bảng): $\sum_{n=2}^\infty \frac{4}{5^n n}(x-1)^n$ ($R=5$)</button>
     </div>
 
-    <div class="split-grid">
-      <div class="figure-card lab-container">
+    <!-- TẦNG 3: HƯỚNG DẪN & LỜI GIẢI CHI TIẾT (ƯU TIÊN HIỂN THỊ TRƯỚC) -->
+    <div class="figure-card lab-container">
+      <div class="figure-label">Tầng 3 · Phân tích bẫy &amp; Lời giải chuẩn 4 bước (Dễ ăn 2,0đ)</div>
+      <h3 class="sub-title" id="q5-note-title">Cẩn thận lũy thừa bậc $3n$ và bẫy quên xét đầu mút</h3>
+      <p class="prose" id="q5-note-text" style="font-size: 0.93rem; max-width: none;"></p>
+
+      <details class="solution-box" open style="margin-bottom: var(--space-md);">
+        <summary>
+          <span>Xem lời giải Câu 5 chuẩn trình bày phòng thi</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="solution-body" id="q5-solution-body"></div>
+      </details>
+
+      <!-- TẦNG 4: LAB ĐỒ THỊ THU GỌN -->
+      <details class="lab-toggle">
+        <summary>
+          <span>📊 Tầng 4 · Xem mô phỏng trục số &amp; tổng riêng $S_N(x)$ (tùy chọn)</span>
+          <span data-lucide="chevron-down" aria-hidden="true"></span>
+        </summary>
+        <div class="lab-guide">
+          <strong>Hình này vẽ cái gì?</strong> Ở trên là <strong>trục số</strong>: đoạn xanh lá là vùng an toàn; <strong>chấm đặc</strong> = đầu mút hội tụ (ngoặc vuông <code>[</code>); <strong>chấm rỗng</strong> = đầu mút phân kỳ (ngoặc tròn <code>)</code>). Ở dưới là tổng cộng dồn 30 số hạng đầu tại điểm $x$ đang chọn.<br>
+          <strong>Thử bấm:</strong> Chuyển giữa 2 đầu mút để thấy 1 bên dao động rồi dừng lại (Leibniz → HT), 1 bên leo mãi (Điều hòa → PK)!
+        </div>
+
         <div class="figure-label" id="q5-lab-lbl">Phòng thí nghiệm 5 · Khảo sát tổng riêng $S_N(x)$ trên miền $[-2; 4)$</div>
         <h3 class="sub-title" id="q5-lab-sub">Chạm vào 2 đầu mút để phân biệt Chuỗi đan dấu Leibniz và Chuỗi điều hòa</h3>
 
@@ -2407,21 +2952,7 @@
             <div class="mono-value" id="out-q5-status">Hội tụ (Leibniz)</div>
           </div>
         </div>
-      </div>
-
-      <div class="figure-card">
-        <div class="figure-label">Hướng dẫn Câu 5 · 2,0 điểm (Dễ ăn trọn điểm nhất!)</div>
-        <h3 class="sub-title" id="q5-note-title">Cẩn thận lũy thừa bậc $3n$ và bẫy quên xét đầu mút</h3>
-        <p class="prose" id="q5-note-text" style="font-size: 0.93rem;"></p>
-
-        <details class="solution-box">
-          <summary>
-            <span>Xem lời giải Câu 5 chuẩn trình bày phòng thi</span>
-            <span data-lucide="chevron-down" aria-hidden="true"></span>
-          </summary>
-          <div class="solution-body" id="q5-solution-body"></div>
-        </details>
-      </div>
+      </details>
     </div>
   </section>
 
@@ -2552,6 +3083,7 @@
       d14_11: false, d14_12: false, d14_13: false, d14_14: false
     },
     activePlanTab: 'day1',
+    viewMode: 'practical',
     seriesIdx: 0,
     q1Exam: 'exam1',
     q1bPreset: 'stewart',
@@ -2609,7 +3141,7 @@
     if (saved.completedModules) Object.assign(appState.completedModules, saved.completedModules);
     if (saved.checkedTips) Object.assign(appState.checkedTips, saved.checkedTips);
     if (saved.planItems) Object.assign(appState.planItems, saved.planItems);
-    ['activePlanTab', 'seriesIdx', 'q1Exam', 'q1bPreset', 'q2Preset', 'q3Exam', 'q3N', 'q4Exam', 'q5Exam'].forEach(function (k) {
+    ['activePlanTab', 'viewMode', 'seriesIdx', 'q1Exam', 'q1bPreset', 'q2Preset', 'q3Exam', 'q3N', 'q4Exam', 'q5Exam'].forEach(function (k) {
       if (saved[k] !== undefined) appState[k] = saved[k];
     });
   }
@@ -2737,6 +3269,23 @@
     saveState();
   }
 
+  function setViewMode(mode) {
+    appState.viewMode = mode === 'full' ? 'full' : 'practical';
+    document.body.classList.toggle('mode-practical', appState.viewMode === 'practical');
+    document.body.classList.toggle('mode-full', appState.viewMode === 'full');
+    const bp = document.getElementById('btn-mode-practical');
+    const bf = document.getElementById('btn-mode-full');
+    if (bp) bp.classList.toggle('is-active', appState.viewMode === 'practical');
+    if (bf) bf.classList.toggle('is-active', appState.viewMode === 'full');
+    if (appState.viewMode === 'practical' && appState.activePlanTab === 'day14') {
+      switchPlanTab('day1');
+    }
+    saveState();
+    announce(appState.viewMode === 'practical'
+      ? 'Đang ở Chế độ 1: Chỉ hiện 4 mảng Thi Thực hành 30/12 (gọn, tập trung).'
+      : 'Đang ở Chế độ 2: Hiện đầy đủ cả 6 mảng Thi Cuối kỳ MTH00021.');
+  }
+
   function switchPlanTab(tab) {
     appState.activePlanTab = tab;
     ['day1', 'day14'].forEach(function (t) {
@@ -2791,11 +3340,11 @@
       test: 'Điều kiện cần (Dấu hiệu phân kỳ)',
       verdict: 'Phân kỳ',
       converges: false,
-      why: 'Bậc của tử ($k^1$) bằng bậc của mẫu ($k^1$). Theo bước 1 của Cây quyết định, nhẩm nhanh $\\lim_{k\\to\\infty} a_k = \\frac{1}{2} \\neq 0$ là kết luận phân kỳ ngay trong 2 dòng — đừng mất công dùng so sánh hay D\'Alembert!',
+      why: '<strong>Cách nhìn ra:</strong> Bậc của tử ($k^1$) bằng bậc của mẫu ($k^1$). Theo <strong>Nhánh 1</strong> của Mind Map, nhẩm nhanh $\\lim_{k\\to\\infty} a_k = \\frac{1}{2} \\neq 0$ là kết luận phân kỳ ngay trong 2 dòng — không cần dùng tiêu chuẩn phức tạp!',
       term: function (k) { return (k - 1) / (2 * k + 1); },
       steps: [
-        { n: 'B1', html: '<strong>Xét giới hạn số hạng tổng quát:</strong> $$\\lim_{k\\to\\infty} a_k = \\lim_{k\\to\\infty} \\frac{k - 1}{2k + 1} = \\lim_{k\\to\\infty} \\frac{1 - \\frac{1}{k}}{2 + \\frac{1}{k}} = \\frac{1}{2} \\neq 0$$' },
-        { n: 'KL', html: 'Theo dấu hiệu phân kỳ (điều kiện cần để chuỗi hội tụ là $\\lim a_k = 0$), chuỗi $\\sum_{k=1}^{\\infty} \\frac{k-1}{2k+1}$ <strong>phân kỳ</strong>.' }
+        { n: 'B1', html: '<strong>Xét giới hạn số hạng tổng quát:</strong> $$\\lim_{k\\to\\infty} a_k = \\lim_{k\\to\\infty} \\frac{k - 1}{2k + 1} = \\lim_{k\\to\\infty} \\frac{1 - \\frac{1}{k}}{2 + \\frac{1}{k}} = \\frac{1}{2} \\neq 0$$<span class="why-note">💡 <strong>Tại sao?</strong> Chia cả tử và mẫu cho $k$ (bậc lớn nhất). Khi $k$ tiến ra $\\infty$, $\\frac{1}{k} \\to 0$ nên còn lại $\\frac{1}{2}$.</span>' },
+        { n: 'KL', html: 'Theo dấu hiệu phân kỳ (điều kiện cần để chuỗi hội tụ là $\\lim a_k = 0$), chuỗi $\\sum_{k=1}^{\\infty} \\frac{k-1}{2k+1}$ <strong>phân kỳ</strong>.<span class="why-note">💡 <strong>Hiểu nôm na:</strong> Cứ mãi cộng thêm khoảng $+0{,}5$ vô hạn lần thì tổng chắc chắn nổ ra $+\\infty$!</span>' }
       ]
     },
     {
@@ -2803,11 +3352,11 @@
       test: 'Tiêu chuẩn so sánh giới hạn',
       verdict: 'Hội tụ',
       converges: true,
-      why: 'Chuỗi dương có dạng phân thức theo $k$, bậc mẫu lớn hơn bậc tử $3 - 1 = 2$ bậc (nên giống chuỗi-$p$ với $p=2$). Chọn chuỗi so sánh $b_k = \\frac{1}{k^2}$ rồi lấy giới hạn tỉ số $L = \\lim \\frac{a_k}{b_k}$.',
+      why: '<strong>Cách nhìn ra:</strong> Chuỗi số dương dạng phân thức. Lấy bậc cao nhất tử ($k$) chia bậc cao nhất mẫu ($k^3$) được $\\frac{1}{k^2}$ (chuỗi-$p$ có $p=2$). Đi theo <strong>Nhánh 2 → So sánh giới hạn</strong> với $b_k = \\frac{1}{k^2}$.',
       term: function (k) { return (k + 1) / (2 * k * k * k + 4 * k * k + 1); },
       steps: [
-        { n: 'B1', html: '<strong>Nhận xét chuỗi dương &amp; chọn chuỗi so sánh:</strong> Với mọi $k \\ge 1$, $a_k = \\frac{k+1}{2k^3+4k^2+1} &gt; 0$. Xét chuỗi dương $b_k = \\frac{1}{k^2}$.' },
-        { n: 'B2', html: '<strong>Tính giới hạn tỉ số:</strong> $$L = \\lim_{k\\to\\infty} \\frac{a_k}{b_k} = \\lim_{k\\to\\infty} \\frac{k^3 + k^2}{2k^3 + 4k^2 + 1} = \\frac{1}{2} \\in (0; +\\infty)$$' },
+        { n: 'B1', html: '<strong>Nhận xét chuỗi dương &amp; chọn chuỗi so sánh:</strong> Với mọi $k \\ge 1$, $a_k = \\frac{k+1}{2k^3+4k^2+1} &gt; 0$. Xét chuỗi dương $b_k = \\frac{1}{k^2}$.<span class="why-note">💡 <strong>Tại sao?</strong> Tiêu chuẩn so sánh <em>chỉ được dùng khi mọi số hạng đều dương</em> — phải ghi câu này để không bị trừ điểm trình bày!</span>' },
+        { n: 'B2', html: '<strong>Tính giới hạn tỉ số:</strong> $$L = \\lim_{k\\to\\infty} \\frac{a_k}{b_k} = \\lim_{k\\to\\infty} \\frac{k^3 + k^2}{2k^3 + 4k^2 + 1} = \\frac{1}{2} \\in (0; +\\infty)$$<span class="why-note">💡 <strong>Tại sao?</strong> Chia $a_k$ cho $\\frac{1}{k^2}$ tương đương nhân tử với $k^2$. $L = \\frac{1}{2}$ là số dương hữu hạn nên 2 chuỗi "giống hệt tính chất".</span>' },
         { n: 'KL', html: 'Vì chuỗi kiểu-$p$ $\\sum_{k=1}^{\\infty} \\frac{1}{k^2}$ hội tụ ($p = 2 &gt; 1$) nên theo tiêu chuẩn so sánh dạng giới hạn, chuỗi đã cho <strong>hội tụ</strong>.' }
       ]
     },
@@ -2816,10 +3365,10 @@
       test: 'So sánh bất đẳng thức + Hình học',
       verdict: 'Hội tụ',
       converges: true,
-      why: 'Mẫu số có dạng hằng số cộng với lũy thừa $3^k$. Bỏ số $2$ ở mẫu làm phân số lớn hơn, tạo ra ngay chuỗi hình học $\\sum (\\frac{1}{3})^k$ hội tụ ($r=\\frac{1}{3}&lt;1$).',
+      why: '<strong>Cách nhìn ra:</strong> Mẫu là hằng số cộng lũy thừa $3^k$. Bỏ số $2$ làm mẫu nhỏ hơn $\\implies$ phân số lớn hơn, tạo ra chuỗi hình học $\\sum (\\frac{1}{3})^k$. Đi theo <strong>Nhánh 2 → So sánh BĐT</strong>.',
       term: function (k) { return 1 / (2 + Math.pow(3, k)); },
       steps: [
-        { n: 'B1', html: '<strong>Đánh giá bất đẳng thức chuỗi dương:</strong> Với mọi $k \\ge 1$, ta có $2 + 3^k &gt; 3^k &gt; 0$, suy ra: $$0 &lt; \\frac{1}{2 + 3^k} &lt; \\frac{1}{3^k} = \\left(\\frac{1}{3}\\right)^k$$' },
+        { n: 'B1', html: '<strong>Đánh giá bất đẳng thức chuỗi dương:</strong> Với mọi $k \\ge 1$, ta có $2 + 3^k &gt; 3^k &gt; 0$, suy ra: $$0 &lt; \\frac{1}{2 + 3^k} &lt; \\frac{1}{3^k} = \\left(\\frac{1}{3}\\right)^k$$<span class="why-note">💡 <strong>Tại sao?</strong> Chuỗi nhỏ bị chặn trên bởi chuỗi lớn. Nếu chuỗi lớn hội tụ thì chuỗi nhỏ cũng buộc phải hội tụ!</span>' },
         { n: 'B2', html: '<strong>Xét chuỗi lớn hơn:</strong> Chuỗi $\\sum_{k=1}^{\\infty} \\left(\\frac{1}{3}\\right)^k$ là chuỗi hình học có công bội $|r| = \\frac{1}{3} &lt; 1$ nên <strong>hội tụ</strong>.' },
         { n: 'KL', html: 'Theo tiêu chuẩn so sánh dạng bất đẳng thức, chuỗi $\\sum_{k=1}^{\\infty} \\frac{1}{2+3^k}$ <strong>hội tụ</strong>.' }
       ]
@@ -2829,11 +3378,11 @@
       test: 'Tiêu chuẩn Tích phân',
       verdict: 'Hội tụ',
       converges: true,
-      why: 'Thấy $k$ nhân với $e^{-k^2}$ là nhớ ngay phép đổi biến $u = -x^2$ trong tích phân! Hãy nhớ viết đủ 3 điều kiện (dương, liên tục, giảm) trước khi tính tích phân suy rộng.',
+      why: '<strong>Cách nhìn ra:</strong> Có $k$ đi kèm $e^{-k^2}$ — đây là dấu hiệu đổi biến $u=-x^2$ trong tích phân! Đi theo <strong>Nhánh 2 → Tiêu chuẩn Tích phân</strong>.',
       term: function (k) { return k * Math.exp(-k * k); },
       steps: [
-        { n: 'B1', html: '<strong>Kiểm tra 3 điều kiện hàm $f(x) = x e^{-x^2}$ trên $[1; +\\infty)$:</strong><br>• $f(x) &gt; 0$ và liên tục trên $[1; +\\infty)$.<br>• $f\'(x) = (1 - 2x^2)e^{-x^2} &lt; 0$ với mọi $x \\ge 1 \\implies f(x)$ <strong>giảm</strong> trên $[1;+\\infty)$.' },
-        { n: 'B2', html: '<strong>Tính tích phân suy rộng loại 1:</strong> Đặt $u = -x^2 \\implies du = -2x\\,dx$: $$\\int_1^{+\\infty} xe^{-x^2}\\,dx = \\lim_{t\\to+\\infty}\\left[-\\frac{1}{2}e^{-x^2}\\right]_1^t = \\lim_{t\\to+\\infty}\\left(\\frac{1}{2e} - \\frac{1}{2}e^{-t^2}\\right) = \\frac{1}{2e}$$' },
+        { n: 'B1', html: '<strong>Kiểm tra 3 điều kiện hàm $f(x) = x e^{-x^2}$ trên $[1; +\\infty)$:</strong><br>• $f(x) &gt; 0$ và liên tục trên $[1; +\\infty)$.<br>• $f\'(x) = (1 - 2x^2)e^{-x^2} &lt; 0$ với mọi $x \\ge 1 \\implies f(x)$ <strong>giảm</strong> trên $[1;+\\infty)$.<span class="why-note">💡 <strong>Tại sao phải kiểm tra $f\'(x)&lt;0$?</strong> Quy tắc thi bắt buộc đủ 3 điều kiện <em>dương, liên tục, giảm</em> mới được dùng tiêu chuẩn tích phân.</span>' },
+        { n: 'B2', html: '<strong>Tính tích phân suy rộng loại 1:</strong> Đặt $u = -x^2 \\implies du = -2x\\,dx$: $$\\int_1^{+\\infty} xe^{-x^2}\\,dx = \\lim_{t\\to+\\infty}\\left[-\\frac{1}{2}e^{-x^2}\\right]_1^t = \\lim_{t\\to+\\infty}\\left(\\frac{1}{2e} - \\frac{1}{2}e^{-t^2}\\right) = \\frac{1}{2e}$$<span class="why-note">💡 <strong>Tại sao ra $0$ ở đuôi?</strong> Khi $t \\to +\\infty$, $e^{-t^2} = \\frac{1}{e^{t^2}} \\to 0$ nên kết quả còn số hữu hạn $\\frac{1}{2e}$.</span>' },
         { n: 'KL', html: 'Vì tích phân suy rộng hội tụ nên theo tiêu chuẩn tích phân, chuỗi $\\sum_{k=1}^{\\infty} ke^{-k^2}$ <strong>hội tụ</strong>.' }
       ]
     },
@@ -2842,13 +3391,13 @@
       test: 'Tiêu chuẩn Leibniz (Đan dấu)',
       verdict: 'Hội tụ (bán hội tụ)',
       converges: true,
-      why: 'Chuỗi có dấu $(-1)^k$ đan xen, và phần trị tuyệt đối $\\frac{k^3}{k^4+1} \\sim \\frac{1}{k}$ (nên $\\sum|a_k|$ phân kỳ!). Phải dùng tiêu chuẩn Leibniz kiểm tra $b_k$ dương, giảm (từ $k\\ge 2$) và tiến về $0$.',
+      why: '<strong>Cách nhìn ra:</strong> Có dấu $(-1)^k$ luân phiên cộng–trừ nên thuộc <strong>Nhánh 3 → Chuỗi đan dấu Leibniz</strong> (vì phần trị tuyệt đối giống $\\frac{1}{k}$ nên không hội tụ tuyệt đối).',
       term: function (k) { return Math.pow(-1, k) * (k * k * k) / (Math.pow(k, 4) + 1); },
       steps: [
-        { n: 'B1', html: '<strong>Đặt $b_k = \\frac{k^3}{k^4+1} &gt; 0$ ($\\forall k \\ge 1$).</strong>' },
-        { n: 'B2', html: '<strong>Chứng minh dãy $(b_k)$ giảm từ $k \\ge 2$:</strong> Xét $f(x) = \\frac{x^3}{x^4+1}$ có $f\'(x) = \\frac{3x^2(x^4+1) - x^3(4x^3)}{(x^4+1)^2} = \\frac{x^2(3 - x^4)}{(x^4+1)^2} &lt; 0$ với mọi $x \\ge 2$ (vì $2^4=16 &gt; 3$). Vậy $b_k$ giảm ngặt từ $k \\ge 2$.' },
+        { n: 'B1', html: '<strong>Đặt $b_k = \\frac{k^3}{k^4+1} &gt; 0$ ($\\forall k \\ge 1$).</strong><span class="why-note">💡 <strong>Mẹo:</strong> Luôn tách riêng dấu $(-1)^k$ ra ngoài, phần còn lại dương đặt là $b_k$.</span>' },
+        { n: 'B2', html: '<strong>Chứng minh dãy $(b_k)$ giảm từ $k \\ge 2$:</strong> Xét $f(x) = \\frac{x^3}{x^4+1}$ có $f\'(x) = \\frac{3x^2(x^4+1) - x^3(4x^3)}{(x^4+1)^2} = \\frac{x^2(3 - x^4)}{(x^4+1)^2} &lt; 0$ với mọi $x \\ge 2$ (vì $2^4=16 &gt; 3$). Vậy $b_k$ giảm ngặt từ $k \\ge 2$.<span class="why-note">💡 <strong>Tại sao được phép bỏ $k=1$?</strong> Bỏ hữu hạn số hạng đầu không bao giờ làm thay đổi tính hội tụ/phân kỳ của chuỗi!</span>' },
         { n: 'B3', html: '<strong>Tính giới hạn:</strong> $\\lim_{k\\to\\infty} b_k = \\lim_{k\\to\\infty} \\frac{k^3}{k^4+1} = 0$.' },
-        { n: 'KL', html: 'Theo tiêu chuẩn Leibniz (bỏ 1 số hạng đầu $k=1$ không đổi tính hội tụ), chuỗi đan dấu đã cho <strong>hội tụ</strong>.' }
+        { n: 'KL', html: 'Theo tiêu chuẩn Leibniz, chuỗi đan dấu đã cho <strong>hội tụ</strong>.' }
       ]
     },
     {
@@ -2856,14 +3405,14 @@
       test: "Tiêu chuẩn tỉ số D'Alembert",
       verdict: 'Hội tụ (= e² − 1)',
       converges: true,
-      why: 'Nhìn thấy <strong>giai thừa $k!$</strong> là 99% dùng tiêu chuẩn tỉ số D\'Alembert! Khi chia $a_{k+1}/a_k$, cả $2^k$ lẫn $k!$ đều rút gọn triệt để cực đẹp.',
+      why: '<strong>Cách nhìn ra:</strong> Nhìn thấy <strong>giai thừa $k!$</strong> là dấu hiệu kinh điển của <strong>Nhánh 3 → Tỉ số D\'Alembert</strong>! Khi lập tỉ số, cả $2^k$ và $k!$ đều tự triệt tiêu sạch sẽ.',
       term: function (k) {
         let f = 1;
         for (let i = 2; i <= k; i++) f *= i;
         return Math.pow(2, k) / f;
       },
       steps: [
-        { n: 'B1', html: '<strong>Lập tỉ số $\\left|\\frac{a_{k+1}}{a_k}\\right|$:</strong> $$\\left|\\frac{a_{k+1}}{a_k}\\right| = \\frac{2^{k+1}}{(k+1)!} \\cdot \\frac{k!}{2^k} = \\frac{2}{k+1}$$' },
+        { n: 'B1', html: '<strong>Lập tỉ số $\\left|\\frac{a_{k+1}}{a_k}\\right|$:</strong> $$\\left|\\frac{a_{k+1}}{a_k}\\right| = \\frac{2^{k+1}}{(k+1)!} \\cdot \\frac{k!}{2^k} = \\frac{2}{k+1}$$<span class="why-note">💡 <strong>Nhắc nhanh:</strong> $(k+1)! = (k+1)\\cdot k!$ nên rút gọn hết $k!$; còn $\\frac{2^{k+1}}{2^k} = 2$.</span>' },
         { n: 'B2', html: '<strong>Tính giới hạn $L$:</strong> $$L = \\lim_{k\\to\\infty} \\frac{2}{k+1} = 0 &lt; 1$$' },
         { n: 'KL', html: 'Vì $L = 0 &lt; 1$, theo tiêu chuẩn tỉ số D\'Alembert, chuỗi $\\sum_{k=1}^{\\infty} \\frac{2^k}{k!}$ <strong>hội tụ</strong>.' }
       ]
@@ -2873,10 +3422,10 @@
       test: 'Tiêu chuẩn căn số Cauchy',
       verdict: 'Hội tụ',
       converges: true,
-      why: 'Toàn bộ số hạng tổng quát có dạng $(b_k)^k$ với cả cơ số lẫn số mũ đều chứa $k$. Lấy căn bậc $k$ triệt tiêu sạch số mũ $k$ ngay lập tức!',
+      why: '<strong>Cách nhìn ra:</strong> Số mũ $k$ bọc nguyên cả phân số (dạng $(b_k)^k$). Lấy căn bậc $k$ của <strong>Nhánh 3 → Cauchy</strong> sẽ xóa sổ số mũ $k$ ngay lập tức!',
       term: function (k) { return Math.pow((2 * k + 1) / (3 * k + 5), k); },
       steps: [
-        { n: 'B1', html: '<strong>Áp dụng tiêu chuẩn căn số Cauchy:</strong> $$L = \\lim_{k\\to\\infty} \\sqrt[k]{|a_k|} = \\lim_{k\\to\\infty} \\sqrt[k]{\\left(\\frac{2k+1}{3k+5}\\right)^k} = \\lim_{k\\to\\infty} \\frac{2k+1}{3k+5}$$' },
+        { n: 'B1', html: '<strong>Áp dụng tiêu chuẩn căn số Cauchy:</strong> $$L = \\lim_{k\\to\\infty} \\sqrt[k]{|a_k|} = \\lim_{k\\to\\infty} \\sqrt[k]{\\left(\\frac{2k+1}{3k+5}\\right)^k} = \\lim_{k\\to\\infty} \\frac{2k+1}{3k+5}$$<span class="why-note">💡 <strong>Tại sao?</strong> Quy tắc $\\sqrt[k]{u^k} = |u|$ giúp bỏ sạch số mũ $k$, đưa bài toán về giới hạn phân thức cấp 3 siêu dễ.</span>' },
         { n: 'B2', html: '<strong>Tính giới hạn:</strong> Chia cả tử và mẫu cho $k$: $$L = \\lim_{k\\to\\infty} \\frac{2 + \\frac{1}{k}}{3 + \\frac{5}{k}} = \\frac{2}{3} &lt; 1$$' },
         { n: 'KL', html: 'Vì $L = \\frac{2}{3} &lt; 1$, theo tiêu chuẩn căn số Cauchy, chuỗi đã cho <strong>hội tụ</strong>.' }
       ]
@@ -4058,7 +4607,8 @@
     }
 
     updateDashboardKPIs();
-    switchPlanTab(appState.activePlanTab || 'day1');
+    setViewMode(appState.viewMode || 'practical');
+    switchPlanTab(appState.viewMode === 'practical' ? 'day1' : (appState.activePlanTab || 'day1'));
     selectSeries(appState.seriesIdx || 0);
 
     updateQ1a('2.25');
