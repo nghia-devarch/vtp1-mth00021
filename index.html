@@ -1025,6 +1025,30 @@
       border-radius: var(--rounded);
       line-height: 1.48;
     }
+    .source-pill {
+      display: inline-flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      font-family: var(--font-label);
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 0.28rem 0.6rem;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+      line-height: 1.42;
+      max-width: 100%;
+    }
+    .source-pill.src-exam {
+      background: var(--tint-data-1);
+      color: var(--secondary);
+      border: 1px solid var(--secondary);
+    }
+    .source-pill.src-book {
+      background: var(--tint-data-2);
+      color: var(--tertiary);
+      border: 1px solid var(--data-2);
+    }
     .stack-grid {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
@@ -1324,6 +1348,79 @@
         </ul>
       </article>
     </div>
+
+    <!-- BẢNG TRA CỨU NGUỒN GỐC TOÀN BỘ BÀI TẬP TRÊN TRANG -->
+    <details class="solution-box">
+      <summary>
+        <span>🗂 Bảng tra cứu nguồn gốc 100% bài tập trên trang (Đề thi chính thức vs Slide / Sách bài tập quy đổi)</span>
+        <span data-lucide="chevron-down" aria-hidden="true"></span>
+      </summary>
+      <div class="solution-body">
+        <p class="prose" style="font-size: 0.9rem; margin: 0;">
+          <span class="source-pill src-exam" style="margin-bottom:0;">📝 ĐỀ THI CHÍNH THỨC</span> = Lấy nguyên văn từ đề thi cuối kỳ HK1 2025–2026 (ngày 21/01/2026). &nbsp;
+          <span class="source-pill src-book" style="margin-bottom:0;">📚 SLIDE / SÁCH BT QUY ĐỔI</span> = Lấy từ Slide Bài giảng Tuần 9 / <code>BaiTap_vtp1B_2018.pdf</code>, tương đương dạng đề thi.
+        </p>
+        <div class="table-scroll-hint">← Vuốt ngang để xem đủ 3 cột →</div>
+        <div class="table-wrap">
+          <table class="briefing-table wide-matrix">
+            <thead>
+              <tr>
+                <th>Mục trên web</th>
+                <th>Nguồn gốc chính xác</th>
+                <th>Tương ứng với kỳ thi nào?</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Chuỗi số (Bài 1, 3, 4, 5, 6)</strong></td>
+                <td><span class="source-pill src-book" style="margin:0;">📚 Slide Bài giảng Tuần 9 (tr. 24)</span><br>VD 1 ($\frac{k-1}{2k+1}$), VD 6 ($\frac{1}{2+3^k}$), VD 3 ($ke^{-k^2}$), VD 4 ($(-1)^k\frac{k^3}{k^4+1}$), VD 5 ($\frac{2^k}{k!}$)</td>
+                <td>Quy đổi tương đương dạng <strong>Thi Thực hành 30/12</strong> (Khảo sát chuỗi số) &amp; nền tảng xét 2 biên Câu 5</td>
+              </tr>
+              <tr>
+                <td><strong>Chuỗi số (Bài 2 &amp; Bài 7)</strong></td>
+                <td><span class="source-pill src-book" style="margin:0;">📚 Slide Tuần 9 (tr. 15, 17) &amp; BaiTap_vtp1B_2018</span><br>Bài 2 ($\frac{k+1}{2k^3+4k^2+1}$ — So sánh GH), Bài 7 ($(\frac{2k+1}{3k+5})^k$ — Cauchy)</td>
+                <td>Quy đổi tương đương dạng <strong>Thi Thực hành 30/12</strong> (Mục 6.1.5 &amp; Căn số Cauchy)</td>
+              </tr>
+              <tr>
+                <td><strong>Câu 1a &amp; 1b (Đề 1)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề chính MTH00021 (HK1 2025–2026, 60p)</span><br>1a: $L(\lambda)=\frac{\lambda^9 e^{-4\lambda}}{96}$ · 1b: Hai tàu A–B (150km, 35 &amp; 25 km/h)</td>
+                <td>Nguyên văn <strong>Câu 1a (1đ) &amp; Câu 1b (1đ)</strong> Cuối kỳ Lý thuyết</td>
+              </tr>
+              <tr>
+                <td><strong>Câu 1a &amp; 1b (Bộ đề #2)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề MTH00003 (HK1 2025–2026, 90p)</span><br>1a: Trại nuôi cá $\frac{dP}{dt}$ · 1b: $F(p)=p^7(1-p)^3$</td>
+                <td>Nguyên văn <strong>Câu 1a (1đ) &amp; Câu 1b (1đ)</strong> đề song song (luyện thêm biến thể)</td>
+              </tr>
+              <tr>
+                <td><strong>Câu 2 (Đề 1 · $\sin$)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề chính MTH00021 (60p) + Bảng cô ôn</span><br>$f(x)=\sin(2x+\frac{\pi}{6})$ quanh $a=0$</td>
+                <td>Nguyên văn <strong>Câu 2a–2d (2đ)</strong> Cuối kỳ &amp; dạng <strong>Thi Thực hành 30/12</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Câu 2 (Bộ đề #2 · $x^2\ln x$)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề MTH00003 (90p) + Bảng cô ôn</span><br>$f(x)=x^2\ln x$ quanh $a=1$</td>
+                <td>Nguyên văn <strong>Câu 2a–2c (2đ)</strong> đề song song &amp; dạng <strong>Thi Thực hành 30/12</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Câu 3 (Đề 1 &amp; Bộ đề #2)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề MTH00021 (60p) &amp; MTH00003 (90p)</span><br>Đề 1: $x^2e^{-x^3}$ · Đề 2: $2xe^{-x^2}$ (có trên bảng cô ôn)</td>
+                <td>Nguyên văn <strong>Câu 3a–3d (2đ)</strong> Cuối kỳ Lý thuyết</td>
+              </tr>
+              <tr>
+                <td><strong>Câu 4a, 4b (Đề 1 &amp; Bộ đề #2)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề MTH00021 (60p) &amp; MTH00003 (90p)</span><br>Đề 1: $\int_1^e$, $\int_0^\infty e^{-\sqrt{x}}$ · Đề 2: $\int_0^{\ln 2}$, $\int_1^\infty$ (bảng cô ôn)</td>
+                <td>Nguyên văn <strong>Câu 4a–4b (2đ)</strong> Cuối kỳ &amp; dạng <strong>Thi Thực hành 30/12</strong></td>
+              </tr>
+              <tr>
+                <td><strong>Câu 5 (Đề 1 &amp; Bộ đề #2)</strong></td>
+                <td><span class="source-pill src-exam" style="margin:0;">📝 Đề MTH00021 (60p) &amp; MTH00003 (90p) + Bảng cô ôn</span><br>Đề 1: $\sum \frac{2}{n\cdot 27^n}(x-1)^{3n}$ · Đề 2: $\sum \frac{4}{5^n n}(x-1)^n$</td>
+                <td>Nguyên văn <strong>Câu 5 (2đ)</strong> Cuối kỳ &amp; dạng <strong>Thi Thực hành 30/12</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </details>
   </section>
 
   <!-- ======================================================================= -->
@@ -1955,6 +2052,7 @@
     <div class="figure-card lab-container">
       <div class="figure-label">Tầng 3 · Thực hành 7 bài mẫu kinh điển (Bấm chọn từng bài để xem lời giải chi tiết từng dòng)</div>
       <h3 class="sub-title" id="series-title">Bài 1: $\sum_{k=1}^{\infty} \frac{k - 1}{2k + 1}$</h3>
+      <div id="series-source-badge"></div>
 
       <div class="controls-row">
         <button type="button" class="btn btn-preset is-active" id="btn-ser-0" onclick="selectSeries(0)">1. ĐK cần ($\frac{k-1}{2k+1}$)</button>
@@ -2084,6 +2182,7 @@
       <div class="figure-card lab-container">
         <div class="figure-label">Tầng 3 · MTH00021 · Câu 1a · 1,0 điểm (Tối ưu hóa trên $(0;+\infty)$)</div>
         <h3 class="sub-title">Hàm mức độ hợp lý $L(\lambda) = \frac{\lambda^9 e^{-4\lambda}}{96}$</h3>
+        <span class="source-pill src-exam">📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00021 (CNTT, 21/01/2026, 60p) — Câu 1a (1,0đ)</span>
         <p class="prose" style="font-size: 0.93rem; max-width: none;">
           Nghiệm của $L'(\lambda)=0$ mới chỉ là điểm dừng. Trên khoảng mở $(0;+\infty)$, bạn <strong>bắt buộc xét dấu $L'(\lambda)$ / lập bảng biến thiên</strong> để chứng minh hàm tăng rồi giảm mới được kết luận GTLN toàn cục!
         </p>
@@ -2156,6 +2255,7 @@
       <div class="figure-card lab-container">
         <div class="figure-label">Tầng 3 · MTH00021 · Câu 1b · 1,0 điểm (Related Rates — Hai tàu A–B)</div>
         <h3 class="sub-title">Hai tàu A (cách B 150 km về Tây, đi Đông 35 km/h) &amp; B (đi Bắc 25 km/h)</h3>
+        <span class="source-pill src-exam">📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00021 (CNTT, 21/01/2026, 60p) — Câu 1b (1,0đ)</span>
         <p class="prose" style="font-size: 0.93rem; max-width: none;">
           <strong>Cạm bẫy chết người:</strong> Nếu thay $t=4$ trước khi lấy đạo hàm thì mọi số đều thành hằng số! Ngoài ra phải chọn hệ trục rõ ràng để không sai dấu $x(t)$ khi tàu A tiến gần vị trí cũ của tàu B.
         </p>
@@ -2210,7 +2310,7 @@
           </div>
           <div class="controls-row">
             <button type="button" class="btn btn-preset is-active" id="btn-q1b-stewart" onclick="setQ1bPreset('stewart')">Đề gốc MTH00021 (150 km · 35 &amp; 25)</button>
-            <button type="button" class="btn btn-preset" id="btn-q1b-origin" onclick="setQ1bPreset('origin')">Biến thể cùng xuất phát tại O</button>
+            <button type="button" class="btn btn-preset" id="btn-q1b-origin" onclick="setQ1bPreset('origin')">Biến thể minh họa (Sách BT · cùng xuất phát tại O)</button>
             <button type="button" class="btn btn-sm" onclick="jumpQ1b4pm()">Nhảy tới 16:00 ($t = 4$h)</button>
           </div>
           <div class="svg-stage">
@@ -2252,6 +2352,7 @@
       <div class="figure-card lab-container">
         <div class="figure-label">Tầng 3 · Bộ đề #2 · Câu 1a · 1,0 điểm (Trại nuôi cá)</div>
         <h3 class="sub-title">Trại nuôi cá: $\frac{dP}{dt} = r_0\left(1 - \frac{P}{P_c}\right)P - \beta P$</h3>
+        <span class="source-pill src-exam">📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00003 (21/01/2026, 90p) — Câu 1a (1,0đ)</span>
         <details class="solution-box" open style="margin-bottom: var(--space-md);">
           <summary>
             <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1a)</span>
@@ -2317,6 +2418,7 @@
       <div class="figure-card lab-container">
         <div class="figure-label">Tầng 3 · Bộ đề #2 · Câu 1b · 1,0 điểm (Tối ưu hóa $F(p)$)</div>
         <h3 class="sub-title">Cực đại của $F(p) = p^7(1-p)^3$ trên $(0;1)$</h3>
+        <span class="source-pill src-exam">📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00003 (21/01/2026, 90p) — Câu 1b (1,0đ)</span>
         <details class="solution-box" open style="margin-bottom: var(--space-md);">
           <summary>
             <span>Xem lời giải chuẩn Bộ đề #2 (Câu 1b)</span>
@@ -2444,6 +2546,7 @@
     <div class="figure-card lab-container">
       <div class="figure-label">Tầng 3 · Bảng hệ số Taylor, Đánh giá sai số Lagrange &amp; Lời giải từng bước</div>
       <h3 class="sub-title" id="q2-table-title">Bảng hệ số Taylor của $f(x)=\sin(2x+\frac{\pi}{6})$ tại $a=0$</h3>
+      <div id="q2-source-badge"></div>
 
       <div class="table-wrap" style="margin-bottom: var(--space-md);">
         <table class="briefing-table" id="q2-coeff-table">
@@ -2594,6 +2697,7 @@
     <!-- TẦNG 3: LỜI GIẢI CHI TIẾT & MẸO CASIO (HIỂN THỊ TRƯỚC) -->
     <div class="figure-card lab-container">
       <div class="figure-label">Tầng 3 · Lời giải đầy đủ 4 ý &amp; Mẹo bấm tổng $\sum$ trên Casio</div>
+      <div id="q3-source-badge"></div>
       <details class="solution-box" open style="margin-bottom: var(--space-md);">
         <summary>
           <span id="q3-sol-summary">Xem lời giải đầy đủ Đề chính MTH00021 (3a – 3b – 3c – 3d)</span>
@@ -2750,6 +2854,7 @@
           <span class="tag-status tag-div" id="q4a-badge">Phân kỳ ($-\infty$)</span>
         </div>
         <h3 class="sub-title" id="q4a-title">$\int_1^e \frac{1}{x(\ln^2 x - 1)}\,dx$</h3>
+        <div id="q4a-source-badge"></div>
         <p class="prose" id="q4a-desc" style="font-size: 0.92rem;"></p>
 
         <details class="solution-box" open style="margin-bottom: var(--space-md);">
@@ -2794,6 +2899,7 @@
           <span class="tag-status tag-conv" id="q4b-badge">Hội tụ (= 2)</span>
         </div>
         <h3 class="sub-title" id="q4b-title">$\int_0^{+\infty} e^{-\sqrt{x}}\,dx$</h3>
+        <div id="q4b-source-badge"></div>
         <p class="prose" id="q4b-desc" style="font-size: 0.92rem;"></p>
 
         <details class="solution-box" open style="margin-bottom: var(--space-md);">
@@ -2902,6 +3008,7 @@
     <div class="figure-card lab-container">
       <div class="figure-label">Tầng 3 · Phân tích bẫy &amp; Lời giải chuẩn 4 bước (Dễ ăn 2,0đ)</div>
       <h3 class="sub-title" id="q5-note-title">Cẩn thận lũy thừa bậc $3n$ và bẫy quên xét đầu mút</h3>
+      <div id="q5-source-badge"></div>
       <p class="prose" id="q5-note-text" style="font-size: 0.93rem; max-width: none;"></p>
 
       <details class="solution-box" open style="margin-bottom: var(--space-md);">
@@ -3337,6 +3444,8 @@
   const SERIES_DATA = [
     {
       title: 'Bài 1: $\\sum_{k=1}^{\\infty} \\frac{k - 1}{2k + 1}$',
+      sourceType: 'book',
+      sourceText: '📚 Slide Bài giảng Tuần 9 (tr. 24, VD 1) · Quy đổi tương đương dạng Thi Thực hành 30/12 (Điều kiện cần)',
       test: 'Điều kiện cần (Dấu hiệu phân kỳ)',
       verdict: 'Phân kỳ',
       converges: false,
@@ -3349,6 +3458,8 @@
     },
     {
       title: 'Bài 2: $\\sum_{k=1}^{\\infty} \\frac{k + 1}{2k^3 + 4k^2 + 1}$',
+      sourceType: 'book',
+      sourceText: '📚 Quy đổi tương đương Slide Tuần 9 (tr. 15) & BaiTap_vtp1B_2018 (Mục 6.1.5) · Dạng Thi Thực hành 30/12 (So sánh giới hạn)',
       test: 'Tiêu chuẩn so sánh giới hạn',
       verdict: 'Hội tụ',
       converges: true,
@@ -3362,6 +3473,8 @@
     },
     {
       title: 'Bài 3: $\\sum_{k=1}^{\\infty} \\frac{1}{2 + 3^k}$',
+      sourceType: 'book',
+      sourceText: '📚 Slide Bài giảng Tuần 9 (tr. 24, VD 6) · Quy đổi tương đương dạng Thi Thực hành 30/12 (So sánh BĐT + Hình học)',
       test: 'So sánh bất đẳng thức + Hình học',
       verdict: 'Hội tụ',
       converges: true,
@@ -3375,6 +3488,8 @@
     },
     {
       title: 'Bài 4: $\\sum_{k=1}^{\\infty} k e^{-k^2}$',
+      sourceType: 'book',
+      sourceText: '📚 Slide Bài giảng Tuần 9 (tr. 24, VD 3) · Quy đổi tương đương dạng Thi Thực hành 30/12 (Tiêu chuẩn Tích phân)',
       test: 'Tiêu chuẩn Tích phân',
       verdict: 'Hội tụ',
       converges: true,
@@ -3388,6 +3503,8 @@
     },
     {
       title: 'Bài 5: $\\sum_{k=1}^{\\infty} (-1)^k \\frac{k^3}{k^4 + 1}$',
+      sourceType: 'book',
+      sourceText: '📚 Slide Bài giảng Tuần 9 (tr. 24, VD 4) · Quy đổi tương đương dạng Thi Thực hành 30/12 (Leibniz)',
       test: 'Tiêu chuẩn Leibniz (Đan dấu)',
       verdict: 'Hội tụ (bán hội tụ)',
       converges: true,
@@ -3402,6 +3519,8 @@
     },
     {
       title: 'Bài 6: $\\sum_{k=1}^{\\infty} \\frac{2^k}{k!}$',
+      sourceType: 'book',
+      sourceText: "📚 Slide Bài giảng Tuần 9 (tr. 24, VD 5) · Quy đổi tương đương dạng Thi Thực hành 30/12 (D'Alembert)",
       test: "Tiêu chuẩn tỉ số D'Alembert",
       verdict: 'Hội tụ (= e² − 1)',
       converges: true,
@@ -3419,6 +3538,8 @@
     },
     {
       title: 'Bài 7: $\\sum_{k=1}^{\\infty} \\left(\\frac{2k + 1}{3k + 5}\\right)^k$',
+      sourceType: 'book',
+      sourceText: '📚 Quy đổi tương đương Slide Tuần 9 (tr. 17) & BaiTap_vtp1B_2018 · Dạng Thi Thực hành 30/12 (Căn số Cauchy)',
       test: 'Tiêu chuẩn căn số Cauchy',
       verdict: 'Hội tụ',
       converges: true,
@@ -3442,6 +3563,12 @@
 
     const titleEl = document.getElementById('series-title');
     if (titleEl) { titleEl.textContent = item.title; safeRenderMath(titleEl); }
+
+    const srcEl = document.getElementById('series-source-badge');
+    if (srcEl) {
+      const cls = item.sourceType === 'exam' ? 'src-exam' : 'src-book';
+      srcEl.innerHTML = '<span class="source-pill ' + cls + '">' + item.sourceText + '</span>';
+    }
 
     const testEl = document.getElementById('out-ser-test');
     if (testEl) testEl.textContent = item.test;
@@ -3797,6 +3924,7 @@
   const q2Presets = {
     sin: {
       title: 'Đồ thị $f(x) = \\sin(2x + \\frac{\\pi}{6})$ và các đa thức Taylor quanh $a = 0$',
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00021 (60p) — Câu 2a, 2b, 2c, 2d (2,0đ) · Cô giải trên bảng ôn tập',
       tableTitle: 'Bảng hệ số Taylor của $f(x)=\\sin(2x+\\frac{\\pi}{6})$ tại $a=0$ (Khớp đề gốc MTH00021)',
       colMid: '$f^{(k)}(x)/k!$ (theo đề gốc)',
       solSummary: 'Xem lời giải đầy đủ Đề chính MTH00021 (2a – 2b – 2c – 2d)',
@@ -3837,6 +3965,7 @@
     },
     ln: {
       title: 'Đồ thị $f(x) = x^2 \\ln x$ và các đa thức Taylor quanh $a = 1$',
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00003 (90p) — Câu 2a, 2b, 2c (2,0đ) · Cô giải trên bảng ôn tập',
       tableTitle: 'Bảng đạo hàm &amp; hệ số Taylor của $f(x)=x^2\\ln x$ tại $a=1$ (Bộ đề #2)',
       colMid: 'Đạo hàm $f^{(k)}(x)$',
       solSummary: 'Xem lời giải đầy đủ Bộ đề #2 · Cô giải trên bảng (2a – 2b – 2c)',
@@ -3888,6 +4017,8 @@
 
     const tTitle = document.getElementById('q2-table-title');
     if (tTitle) { tTitle.innerHTML = cfg.tableTitle; safeRenderMath(tTitle); }
+    const q2Src = document.getElementById('q2-source-badge');
+    if (q2Src) q2Src.innerHTML = '<span class="source-pill src-exam">' + cfg.sourceText + '</span>';
     const lTitle = document.getElementById('q2-lab-title');
     if (lTitle) { lTitle.innerHTML = cfg.title; safeRenderMath(lTitle); }
     const colMid = document.getElementById('q2-col-mid');
@@ -3993,6 +4124,7 @@
   // =========================================================
   const Q3_EXAMS = {
     exam1: {
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00021 (60p) — Câu 3a, 3b, 3c, 3d (2,0đ)',
       labTitle: 'Quan sát $n$ hình chữ nhật trung điểm ôm sát $f(x) = x^2 e^{-x^3}$',
       exactLbl: 'Chính xác $I = \\frac{1-e^{-1}}{3}$',
       curveLbl: 'f(x) = x² e^(−x³)',
@@ -4017,6 +4149,7 @@
         + '<div class="step-item"><span class="step-num">3d</span><div><strong>Bấm máy $M_{18}$ (6 chữ số thập phân):</strong> $M_{18} \\approx \\mathbf{0{,}210754}$. Độ lớn sai số thực tế: $|I - M_{18}| \\approx \\mathbf{0{,}000047} \\ll 10^{-3}$.</div></div>'
     },
     exam2: {
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00003 (90p) — Câu 3a, 3b, 3c, 3d (2,0đ) · Cô giải trên bảng ôn tập',
       labTitle: 'Quan sát $n$ hình chữ nhật trung điểm ôm sát $f(x) = 2x e^{-x^2}$ (Bộ đề #2)',
       exactLbl: 'Chính xác $I = 1 - e^{-1}$',
       curveLbl: 'f(x) = 2x e^(−x²)',
@@ -4048,6 +4181,8 @@
     document.getElementById('btn-q3-exam2').classList.toggle('is-active', mode === 'exam2');
 
     const cfg = Q3_EXAMS[mode];
+    const q3Src = document.getElementById('q3-source-badge');
+    if (q3Src) q3Src.innerHTML = '<span class="source-pill src-exam">' + cfg.sourceText + '</span>';
     const lt = document.getElementById('q3-lab-title');
     if (lt) { lt.innerHTML = cfg.labTitle; safeRenderMath(lt); }
     const exL = document.getElementById('lbl-q3-exact');
@@ -4169,6 +4304,7 @@
   const Q4_EXAMS = {
     exam1: {
       a: {
+        sourceText: '📝 ĐỀ THI CHÍNH THỨC · MTH00021 (HK1 2025–2026, 60p) — Câu 4a (1,0đ)',
         label: 'Câu 4a · Loại 2 (bất thường tại $x=e$)',
         badge: 'Phân kỳ ($-\\infty$)', badgeClass: 'tag-div',
         title: '$\\int_1^e \\frac{1}{x(\\ln^2 x - 1)}\\,dx$',
@@ -4181,6 +4317,7 @@
           + '<div class="step-item"><span class="step-num">B3</span><div><strong>Giới hạn &amp; Kết luận:</strong> Khi $t \\to e^-$ thì $\\ln t \\to 1^- \\implies \\frac{1-\\ln t}{1+\\ln t} \\to 0^+$, suy ra $J = -\\infty$. Vậy tích phân <strong>phân kỳ</strong>.</div></div>'
       },
       b: {
+        sourceText: '📝 ĐỀ THI CHÍNH THỨC · MTH00021 (HK1 2025–2026, 60p) — Câu 4b (1,0đ)',
         label: 'Câu 4b · Loại 1 (cận trên $+\\infty$)',
         badge: 'Hội tụ (= 2)', badgeClass: 'tag-conv',
         title: '$\\int_0^{+\\infty} e^{-\\sqrt{x}}\\,dx$',
@@ -4194,6 +4331,7 @@
     },
     exam2: {
       a: {
+        sourceText: '📝 ĐỀ THI CHÍNH THỨC · MTH00003 (HK1 2025–2026, 90p) — Câu 4a (1,0đ) · Cô giải trên bảng',
         label: 'Bộ đề #2 · Câu 4a · Loại 2 (bất thường tại $x=0$)',
         badge: 'Hội tụ (= 2)', badgeClass: 'tag-conv',
         title: '$\\int_0^{\\ln 2} \\frac{e^x}{\\sqrt{e^x - 1}}\\,dx$',
@@ -4206,6 +4344,7 @@
           + '<div class="step-item"><span class="step-num">B3</span><div><strong>Giới hạn &amp; Kết luận:</strong> Khi $t \\to 0^+$ thì $e^t - 1 \\to 0^+ \\implies I = 2 - 0 = \\mathbf{2}$. Vậy tích phân <strong>hội tụ</strong> và bằng <strong>$2$</strong>.</div></div>'
       },
       b: {
+        sourceText: '📝 ĐỀ THI CHÍNH THỨC · MTH00003 (HK1 2025–2026, 90p) — Câu 4b (1,0đ) · Cô giải trên bảng',
         label: 'Bộ đề #2 · Câu 4b · Loại 1 (cận trên $+\\infty$)',
         badge: 'Hội tụ (≈ 1.107)', badgeClass: 'tag-conv',
         title: '$\\int_1^{+\\infty} \\frac{1}{\\sqrt{x}(x + 4)}\\,dx$',
@@ -4230,6 +4369,7 @@
     const ba = document.getElementById('q4a-badge');
     ba.innerHTML = cfg.a.badge; ba.className = 'tag-status ' + cfg.a.badgeClass;
     document.getElementById('q4a-title').innerHTML = cfg.a.title;
+    document.getElementById('q4a-source-badge').innerHTML = '<span class="source-pill src-exam">' + cfg.a.sourceText + '</span>';
     document.getElementById('q4a-desc').innerHTML = cfg.a.desc;
     document.getElementById('lbl-q4a-slider').innerHTML = cfg.a.sliderLbl;
     document.getElementById('q4a-formula-lbl').innerHTML = cfg.a.formulaLbl;
@@ -4243,6 +4383,7 @@
     const bb = document.getElementById('q4b-badge');
     bb.innerHTML = cfg.b.badge; bb.className = 'tag-status ' + cfg.b.badgeClass;
     document.getElementById('q4b-title').innerHTML = cfg.b.title;
+    document.getElementById('q4b-source-badge').innerHTML = '<span class="source-pill src-exam">' + cfg.b.sourceText + '</span>';
     document.getElementById('q4b-desc').innerHTML = cfg.b.desc;
     document.getElementById('q4b-formula-lbl').innerHTML = cfg.b.formulaLbl;
     document.getElementById('q4b-solution-body').innerHTML = cfg.b.solHtml;
@@ -4428,6 +4569,7 @@
   // =========================================================
   const Q5_EXAMS = {
     exam1: {
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00021 (60p) — Câu 5 (2,0đ) · Cô giải trên bảng ôn tập',
       mainTitle: 'Câu 5: Tìm bán kính &amp; miền hội tụ của chuỗi $\\sum_{n=1}^{+\\infty} \\frac{2}{n\\cdot 27^n}(x-1)^{3n}$',
       labLbl: 'Phòng thí nghiệm 5 · Khảo sát tổng riêng $S_N(x)$ trên miền $[-2; 4)$ (Đề chính MTH00021)',
       ratioLbl: 'Tỉ số D\'Alembert $L = \\frac{|x-1|^3}{27}$',
@@ -4450,6 +4592,7 @@
         + '<div class="step-item"><span class="step-num">KL</span><div>Bán kính hội tụ <strong>$R = 3$</strong>; Miền hội tụ <strong>$[-2; 4)$</strong>.</div></div>'
     },
     exam2: {
+      sourceText: '📝 ĐỀ THI CHÍNH THỨC · Cuối kỳ HK1 2025–2026 · MTH00003 (90p) — Câu 5 (2,0đ) · Cô giải trên bảng ôn tập',
       mainTitle: 'Câu 5 (Bộ đề #2): Tìm bán kính &amp; miền hội tụ của chuỗi $\\sum_{n=2}^{+\\infty} \\frac{4}{5^n n}(x-1)^n$',
       labLbl: 'Phòng thí nghiệm 5 · Khảo sát tổng riêng $S_N(x)$ trên miền $[-4; 6)$ (Bộ đề #2)',
       ratioLbl: 'Tỉ số D\'Alembert $L = \\frac{|x-1|}{5}$',
@@ -4483,6 +4626,7 @@
     document.getElementById('q5-lab-lbl').innerHTML = cfg.labLbl;
     document.getElementById('q5-ratio-lbl').innerHTML = cfg.ratioLbl;
     document.getElementById('q5-note-title').innerHTML = cfg.noteTitle;
+    document.getElementById('q5-source-badge').innerHTML = '<span class="source-pill src-exam">' + cfg.sourceText + '</span>';
     document.getElementById('q5-note-text').innerHTML = cfg.noteText;
     document.getElementById('q5-solution-body').innerHTML = cfg.solHtml;
 
